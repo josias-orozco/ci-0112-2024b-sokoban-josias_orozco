@@ -14,29 +14,32 @@ public class Game {
     // Atributos de la clase.
     private Map map;
     private Scanner input;
-    private char[][] mapMatrix = new char[map.getRows()][map.getColumns()];
+    private char[][] mapMatrix; 
     // private char[][][] mapStates;
     // private int levelId;
     private String path;
-    private int playerX = map.posX;
-    private int playerY = map.posY;
+    private int playerX;
+    private int playerY;
     private int nextX;
     private int nextY;
 
     // Constructor de la clase.
     public Game() {
         input = new Scanner(System.in);
+        // map = new Map("data/level01.txt"); /* falta un path */
     }
 
     // Metodo donde corre el juego.
     public void startGame() {
-        map = new Map(path);
+        map = new Map("data/level01.txt");
+        mapMatrix = new char[map.getRows()][map.getColumns()];
 
         while (true) {
-            this.playerX = map.posX;
-            this.playerY = map.posY;
+            mapMatrix = map.getMatrix();
+            this.playerX = map.getPosX();
+            this.playerY = map.getPosY();
 
-            map.printLevel();
+            printLevel();
             char movementKey = Character.toUpperCase(input.next().charAt(0));
 
             // Switch que crea una nueva posicion para verificar si es una caja o una pared.
@@ -77,14 +80,13 @@ public class Game {
             }
 
             // Si la siguiente casilla es una caja.
-            if (mapMatrix[this.nextY][this.nextX] == '♦') {
-                int nextCajaX = this.nextX - playerX;
-                int nextCajaY = this.nextY - playerY;
+            if (mapMatrix[this.nextY][this.nextX] == '▪') {
+                int nextCajaX = this.nextX + (this.nextX - playerX);
+                int nextCajaY = this.nextY + (this.nextY - playerY);
 
-                if (mapMatrix[nextCajaY][nextCajaX] != '#') {
+                if (mapMatrix[nextCajaY][nextCajaX] != '#' && mapMatrix[nextCajaY][nextCajaX] != '▪' ) {
                     map.playerMovement(movementKey, true); // Falta guardar el estado y verificar el ☼
                 }
-
                 else {
                     continue;
                 }
@@ -98,8 +100,13 @@ public class Game {
 
     }
 
-    private void saveMatrix() {
-        mapMatrix = map.board;
+    public void printLevel() {
+        for (int i = 0; i < map.getRows(); i++) {
+            for (int j = 0; j < map.getColumns(); j++) {
+                System.out.print(mapMatrix[i][j]);
 
+            }
+            System.out.println();
+        }
     }
 }

@@ -18,8 +18,8 @@ public class Game {
     // private char[][][] mapStates;
     // private int levelId;
     private String path;
-    private int playerX = map.startX;
-    private int playerY = map.startY;
+    private int playerX = map.posX;
+    private int playerY = map.posY;
     private int nextX;
     private int nextY;
 
@@ -31,9 +31,10 @@ public class Game {
     // Metodo donde corre el juego.
     public void startGame() {
         map = new Map(path);
+
         while (true) {
-            this.playerX = map.startX;
-            this.playerY = map.startY;
+            this.playerX = map.posX;
+            this.playerY = map.posY;
 
             map.printLevel();
             char movementKey = Character.toUpperCase(input.next().charAt(0));
@@ -94,6 +95,11 @@ public class Game {
             }
 
         }
+
+    }
+
+    private void saveMatrix() {
+        mapMatrix = map.board;
 
     }
 }

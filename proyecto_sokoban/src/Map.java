@@ -1,6 +1,6 @@
 import java.util.Scanner;
-//import java.io.File;
-//import java.io.FileNotFoundException;
+import java.io.File;
+import java.io.FileNotFoundException;
 
 /**
  * 
@@ -13,47 +13,57 @@ import java.util.Scanner;
  */
 public class Map {
 
+    private Scanner input;
+    public char[][] board;
     private int rows;
     private int columns;
-    // private String location; //
-    // "C:/Users/jolwy/OneDrive/Desktop/Programación/dev/ci-0112-2024-sokovan-josias_orozco/proyecto_sokovan/data/level01.txt";
-    private char[][] board;
     public int id;
-    private Scanner input;
-    public int startX;
-    public int startY;
+    public int posX;
+    public int posY;
 
-    public Map(String path) {
+    public Map(final String path) {
         loadLevel(path);
-
+        playerPosition();
     }
 
-    private void loadLevel(String path) {
-        // try {
-        // File file = new File(location);
-        this.input = new Scanner(System.in);
+    private void loadLevel(final String path) {
+        try {
+            File file = new File(location);
+            this.input = new Scanner(System.in);
 
-        this.rows = input.nextInt();
-        this.columns = input.nextInt();
-        this.id = input.nextInt();
-        this.startX = input.nextInt();
-        this.startY = input.nextInt();
+            this.rows = input.nextInt();
+            this.columns = input.nextInt();
+            this.id = input.nextInt();
+            // this.startX = input.nextInt();
+            // this.startY = input.nextInt();
 
-        board = new char[this.rows][this.columns];
-        input.nextLine();
+            board = new char[this.rows][this.columns];
+            input.nextLine();
 
-        for (int i = 0; i < this.rows; i++) {
-            String aux = input.nextLine();
+            for (int i = 0; i < this.rows; i++) {
+                String aux = input.nextLine();
 
-            for (int j = 0; j < this.columns; j++) {
-                board[i][j] = aux.charAt(j);
+                for (int j = 0; j < this.columns; j++) {
+                    board[i][j] = aux.charAt(j);
+                }
+            }
+
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void playerPosition() {
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < columns; j++) {
+                if (board[i][j] == '☻') {
+                    this.rows = i;
+                    this.columns = j;
+                }
             }
         }
 
-    } // catch (FileNotFoundException e) {
-      // e.printStackTrace();
-      // }
-      // }
+    }
 
     public void printLevel() {
         for (int i = 0; i < this.rows; i++) {
@@ -75,43 +85,48 @@ public class Map {
 
     public void playerMovement(char movement, boolean hayCaja) {
         char aux;
+        char caja;
+        // Movimiento si hay una caja adyacente al jugador.
         if (hayCaja) {
+            switch (movement) {
+                case 'W':
 
+            }
         }
 
         // Movimiento si no hay una caja (faltan cosas)
         else if (!hayCaja) {
             switch (movement) {
                 case 'W':
-                    aux = this.board[this.startY - 1][this.startX];
-                    this.board[this.startY - 1][this.startX] = this.board[this.startY][this.startX];
-                    this.board[this.startY][this.startX] = aux;
+                    aux = this.board[this.posY - 1][this.posX];
+                    this.board[this.posY - 1][this.posX] = this.board[this.posY][this.posX];
+                    this.board[this.posY][this.posX] = aux;
 
-                    this.startY -= 1;
+                    this.posY -= 1;
                     break;
 
                 case 'A':
-                    aux = this.board[this.startY][this.startX - 1];
-                    this.board[this.startY][this.startX - 1] = this.board[this.startY][this.startX];
-                    this.board[this.startY][this.startX] = aux;
+                    aux = this.board[this.posY][this.posX - 1];
+                    this.board[this.posY][this.posX - 1] = this.board[this.posY][this.posX];
+                    this.board[this.posY][this.posX] = aux;
 
-                    this.startX -= 1;
+                    this.posX -= 1;
                     break;
 
                 case 'S':
-                    aux = this.board[this.startY + 1][this.startX];
-                    this.board[this.startY + 1][this.startX] = this.board[this.startY][this.startX];
-                    this.board[this.startY][this.startX] = aux;
+                    aux = this.board[this.posY + 1][this.posX];
+                    this.board[this.posY + 1][this.posX] = this.board[this.posY][this.posX];
+                    this.board[this.posY][this.posX] = aux;
 
-                    this.startY += 1;
+                    this.posY += 1;
                     break;
 
                 case 'D':
-                    aux = this.board[this.startY][this.startX + 1];
-                    this.board[this.startY][this.startX + 1] = this.board[this.startY][this.startX];
-                    this.board[this.startY][this.startX] = aux;
+                    aux = this.board[this.posY][this.posX + 1];
+                    this.board[this.posY][this.posX + 1] = this.board[this.posY][this.posX];
+                    this.board[this.posY][this.posX] = aux;
 
-                    this.startX += 1;
+                    this.posX += 1;
 
             }
         }

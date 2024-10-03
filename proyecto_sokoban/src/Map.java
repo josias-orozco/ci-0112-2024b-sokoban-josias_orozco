@@ -75,7 +75,7 @@ public class Map {
     private void sendButtons(){
         for(int i=0; i<this.rows; i++){
             for(int j=0; j<this.columns; j++){
-                if(this.board[i][j] == '*'){
+                if(this.board[i][j] == '•'){
                     buttons.getButtons(i, j); // Las coordenadas se pasaan e terminos de filas y columnas. Sin embargo, en las otras clases
                 }                             // Se reciben en su posicion relativa en dos dimensiones. 
 
@@ -88,7 +88,7 @@ public class Map {
     public void playerPosition() {
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
-                if (board[i][j] == '@') {
+                if (board[i][j] == '☻') {
                     this.posY = i;
                     this.posX = j;
                 }
@@ -112,7 +112,7 @@ public class Map {
                     this.board[this.posY - 1][this.posX] = this.board[this.posY][this.posX];
 
                     if(buttons.isButton(this.posY,this.posX)){
-                        this.board[this.posY][this.posX] = '*'; 
+                        this.board[this.posY][this.posX] = '•'; 
 
                     }else{
                     this.board[this.posY][this.posX] = aux;
@@ -132,7 +132,7 @@ public class Map {
                     this.board[this.posY][this.posX - 1] = this.board[this.posY][this.posX];
 
                     if(buttons.isButton(this.posY,this.posX)){
-                        this.board[this.posY][this.posX] = '*'; 
+                        this.board[this.posY][this.posX] = '•'; 
 
                     }else{
                     this.board[this.posY][this.posX] = aux;
@@ -152,7 +152,7 @@ public class Map {
                     this.board[this.posY + 1][this.posX] = this.board[this.posY][this.posX];
 
                     if(buttons.isButton(this.posY,this.posX)){
-                        this.board[this.posY][this.posX] = '*'; 
+                        this.board[this.posY][this.posX] = '•'; 
 
                     }else{
                     this.board[this.posY][this.posX] = aux;
@@ -172,7 +172,7 @@ public class Map {
                     this.board[this.posY][this.posX + 1] = this.board[this.posY][this.posX];
 
                     if(buttons.isButton(this.posY,this.posX)){
-                        this.board[this.posY][this.posX] = '*'; 
+                        this.board[this.posY][this.posX] = '•'; 
 
                     }else{
                     this.board[this.posY][this.posX] = aux;
@@ -193,7 +193,7 @@ public class Map {
                     this.board[this.posY - 1][this.posX] = this.board[this.posY][this.posX];
 
                     if(buttons.isButton(this.posY,this.posX)){
-                        this.board[this.posY][this.posX] = '*'; 
+                        this.board[this.posY][this.posX] = '•'; 
 
                     }else{
                     this.board[this.posY][this.posX] = aux;
@@ -208,7 +208,7 @@ public class Map {
                     this.board[this.posY][this.posX - 1] = this.board[this.posY][this.posX];
 
                     if(buttons.isButton(this.posY,this.posX)){
-                        this.board[this.posY][this.posX] = '*'; 
+                        this.board[this.posY][this.posX] = '•'; 
 
                     }else{
                     this.board[this.posY][this.posX] = aux;
@@ -223,7 +223,7 @@ public class Map {
                     this.board[this.posY + 1][this.posX] = this.board[this.posY][this.posX];
                     
                     if(buttons.isButton(this.posY,this.posX)){
-                        this.board[this.posY][this.posX] = '*'; 
+                        this.board[this.posY][this.posX] = '•'; 
 
                     }else{
                     this.board[this.posY][this.posX] = aux;
@@ -238,7 +238,7 @@ public class Map {
                     this.board[this.posY][this.posX + 1] = this.board[this.posY][this.posX];
                     
                     if(buttons.isButton(this.posY,this.posX)){
-                        this.board[this.posY][this.posX] = '*'; 
+                        this.board[this.posY][this.posX] = '•'; 
 
                     }else{
                     this.board[this.posY][this.posX] = aux;

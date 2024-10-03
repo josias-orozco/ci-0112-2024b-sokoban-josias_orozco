@@ -38,7 +38,7 @@ public class Game {
             mapMatrix = map.getMatrix();
             this.playerX = map.getPosX();
             this.playerY = map.getPosY();
-
+            cleanConsole();
             printLevel();
             char movementKey = Character.toUpperCase(input.next().charAt(0));
 
@@ -108,5 +108,11 @@ public class Game {
             }
             System.out.println();
         }
+    }
+
+    public void cleanConsole(){
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+
     }
 }

@@ -21,14 +21,16 @@ public class Map {
   private int posX;
   private int posY;
 
+  // Constructor de la clase.
   public Map(final String path) {
-    loadLevel("data/level01.txt");
+    loadLevel(path);
     playerPosition();
     sendButtons();
   }
 
+  // Metodo para cargar el mapa.
   private void loadLevel(final String path) {
-    File file = new File("data/level01.txt");
+    File file = new File(path);
     try {
 
       this.input = new Scanner(file);
@@ -52,26 +54,32 @@ public class Map {
     }
   }
 
+  //Obtiene la cantidad de filas (ancho del mapa).
   public int getRows() {
     return this.rows;
   }
 
+  // Obtiene la cantidad de columnas (largo del mapa).
   public int getColumns() {
     return this.columns;
   }
 
+  // Obtiene la matriz del mapa.
   public char[][] getMatrix() {
     return this.board;
   }
 
+  // Obtiene la posición en el eje X del jugador.
   public int getPosX() {
     return this.posX;
   }
 
+  // Obtiene la posición en el eje Y del jugador.
   public int getPosY() {
     return this.posY;
   }
 
+  // Envía los botones del mapa a la clase Buttons.
   private void sendButtons() {
     for (int i = 0; i < this.rows; i++) {
       for (int j = 0; j < this.columns; j++) {
@@ -85,6 +93,19 @@ public class Map {
 
   }
 
+  // Crea una matriz que posee la posición de los botones.
+  public int[][] getButtonPositions(){  
+    int[][] buttonPositions = new int[50][50];
+
+    for (int i=0; i<buttons.getButtonCounter(); i++){
+      buttonPositions[i][0] = buttons.positions[i][0];
+      buttonPositions[i][1] = buttons.positions[i][1];
+    }
+    
+    return buttonPositions;
+  }
+
+  // Obtiene las coordenadas del jugador
   public void playerPosition() {
     for (int i = 0; i < rows; i++) {
       for (int j = 0; j < columns; j++) {
@@ -96,15 +117,28 @@ public class Map {
     }
   }
 
+  // Cambia el mapa a una matriz brindada.
   public void replaceMap(char[][] matriz){
+    if(matriz == null){
+      return;
+    }
     this.board = matriz;
     playerPosition();
 
   }
 
+  // Obtiene la cantidad de botones en el mapa actual.
+  public int getButtonAmount() {
+    int b = buttons.getButtonCounter();
+    return b;
+  }
+
+  // Metodo que se encarga del movimiento del jugador 
+  // (unicamente cuando la validez del movimiento fue verificada en Game)
   public void playerMovement(char movement, boolean hayCaja) {
     char aux;
     char caja;
+
     // Movimiento si hay una caja adyacente al jugador.
     if (hayCaja) {
       switch (movement) {
@@ -191,7 +225,7 @@ public class Map {
       }
     }
 
-    // Movimiento si no hay una caja (faltan cosas)
+    // Movimiento si no hay una caja
     else if (!hayCaja) {
       switch (movement) {
         case 'W':

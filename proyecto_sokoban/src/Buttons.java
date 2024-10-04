@@ -1,5 +1,5 @@
 public class Buttons {
-  private int[][] positions = new int[50][50];
+  public int[][] positions = new int[50][50];
   private int counter = 0;
 
   public Buttons() {
@@ -22,5 +22,10 @@ public class Buttons {
     }
 
     return false;
+  }
+
+  public int getButtonCounter() {
+
+    return this.counter;
   }
 }

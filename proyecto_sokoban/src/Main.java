@@ -13,8 +13,10 @@ public class Main {
    * @param args Argumentos del programa.
    */
   public static void main(final String[] args){
-    Game game = new Game();
-    game.startGame();
+    Menu menu = new Menu();
+    menu.start();
+    menu.run();
+    menu.close();
   
   
   }

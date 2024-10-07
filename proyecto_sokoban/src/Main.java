@@ -13,9 +13,14 @@ public class Main {
    * @param args Argumentos del programa.
    */
   public static void main(final String[] args){
+    //Menu menu = new Menu();
+    //menu.start();
+    //menu.run();
+    //menu.close();
     Game game = new Game();
+    PowerUp p = new PowerUp();
     game.startGame();
-  
+    p.printPowerUpScreen(game.mapMatrix);
   
   }
 }

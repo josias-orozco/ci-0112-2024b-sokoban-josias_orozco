@@ -1,0 +1,25 @@
+  ₀₁₂₃₄₅₆₇  
+⁰ ########
+¹ #• #   #
+² #      #   Ingresa una coordenada (x,y) a la que
+³ #  ## ##          desee teletransportarse
+⁴ #☻▪    #           
+⁵ #  #•  #             
+⁶ # ▪  # #                
+⁷ #  #   #
+⁸ ########
+
+
+  ₀₁₂₃₄₅₆₇₈₉₁₀
+⁰ ###########
+¹ #         #
+² # #### ## #
+³ #       # #     Ingresa una coordenada (x,y) a la que
+⁴ # # #   # #           desee teletransportarse
+⁵ # # # •   #
+⁶ # #     # #
+⁷ # ####▪## #
+⁸ #☻        #  
+⁹ ###########
+
+  

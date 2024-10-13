@@ -1,15 +1,36 @@
 import java.util.Scanner;
+/**
+ * La clase Menu permite la interacción del usuario con el juego Sokoban.
+ *
+ * @author Josías Orozco Rivera
+ * @version 1.0
+ */
+
 public class Menu {
+  /**
+   * Variable de tipo Scanner para recibir datos de la entrada estándar.
+   */
   private Scanner input;
+
+  /**
+   * Variable de tipo Game que contiene al juego Sokoban. 
+   */
   private Game sokoban;
-  public void start(){
+  
+  /**
+   * Método start inicia la variable tipo Scanner y la variable tipo Game.
+   */
+  public void start() {
     this.input = new Scanner(System.in);
     this.sokoban = new Game();
   }
 
-  public void run(){
+  /**
+   * Método run inicia la ejecución del Menu.
+   */
+  public void run() {
     int choice = 0;
-    while(true){
+    while (true) {
       sokoban.cleanConsole();
       System.out.println("""
                    Bienvenido al juego Sokoban
@@ -20,7 +41,7 @@ public class Menu {
                    """);
 
       choice = input.nextInt();
-      switch(choice){
+      switch (choice) {
         case 1:
           sokoban.startGame();
           break;
@@ -43,10 +64,13 @@ public class Menu {
               -Puede salir del juego y regresar al menú principal colocando una
                'F' en la entrada y presionando ENTER.
               
+              -Puede utilizar el poder, una vez recogido en el mapa, colocando 
+               una 'P' en la entrada y presionando ENTER.
+               
               Presione ENTER para regresar al menú principal
               """);
           this.input.nextLine();
-          String skip = input.nextLine();
+          input.nextLine(); 
             
           break;
         
@@ -59,12 +83,15 @@ public class Menu {
               Presione ENTER para regresar al menú principal
               """);
           this.input.nextLine();
-          skip = input.nextLine();
+          input.nextLine();
           break;
 
         case 4:
         
           return;
+          
+        default:
+          continue;
 
       }
     }
@@ -72,8 +99,10 @@ public class Menu {
     
   }
 
-
-  public void close(){
+  /**
+   * El método close cierra la variable de tipo Scanner.
+   */
+  public void close() {
     this.input.close();
   }
 

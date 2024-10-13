@@ -1,34 +1,67 @@
-
+/**
+ * La clase MapStates permite almacenar y devolver movimientos anteriores (matrices) del
+ * jugador.
+ *
+ *@author Josías Orozco Rivera
+ *@version 1.0
+ */
 public class MapStates {
+  /**
+   * La variable states es un arreglo tridimensional que permite almacenar los
+   * movimientos (matrices) del jugador.
+   */
   public char[][][] states = new char[10][][];
+
+  /**
+   * La variable counter permite determinar cuántos movimientos previos se han
+   * almacenado.
+   */
   public int counter = 0;
 
-  public char[][] getStates(){
+  /**
+   * El metodo getStates permite obtener el movimiento (matriz) más reciente.
+   *
+   * @return Devuelve la matriz más reciente.
+   */
+  public char[][] getStates() {
     if (this.counter == 0) {
-      return null; 
+      return null;
     }
 
     char[][] recentState = this.states[this.counter - 1];
     this.counter--;
-    
-    return recentState; 
+
+    return recentState;
   }
 
-  public void setStates(char[][] matriz){
+  /**
+   * El metodo setStates permite almacenar un movimiento (matriz) del jugador.
+   *
+   * @param matriz Recibe una matriz de tipo char.
+   */
+  public void setStates(char[][] matriz) {
     if (this.counter < this.states.length) {
-    
+
       this.states[this.counter] = matriz;
       this.counter++;
     } else {
-      
+
       for (int i = 1; i < this.states.length; i++) {
-          this.states[i - 1] = this.states[i]; 
+        this.states[i - 1] = this.states[i];
       }
-      
+
       this.states[this.counter - 1] = matriz;
 
     }
   }
 
-  
+  /**
+   * El metodo getCounter permite obtener la cantidad de movimientos almacenados.
+   *
+   * @return Devuelve el contador de movimientos almacenados.
+   */
+  public int getCounter() {
+    return this.counter;
+  }
+
 }

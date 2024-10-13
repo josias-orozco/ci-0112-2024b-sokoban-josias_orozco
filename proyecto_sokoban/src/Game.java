@@ -1,37 +1,114 @@
 import java.util.Scanner;
 
-/**
- * 
- * Clase Game se encarga de la ejecucion y el control de los movimientos del
- * jugador, su powerup y el manejo de los movimientos previos del jugador.
- * 
- * @author Josías Orozco
+/** 
+ * La clase Game se de manejar los movimientos del jugador, además de los 
+ * distintos controles del juego.
+ *
+ * @author Josías Orozco Rivera
  * @version 1.0
- * 
  */
 public class Game {
 
-  // Atributos de la clase.
+
+  /**
+   * map es un atributo de tipo Map que permite el acceso a los diferentes
+   * métodos relacionados a un nivel específico del juego Sokoban.
+   */
   private Map map;
-  private int movementCounter = 0;
-  private Scanner input;
-  public char[][] mapMatrix;
-  private MapStates mapState = new MapStates();
+
+  /**
+   * mapMatrix es una matriz de tipo char que permite almacenar localmente la
+   * matriz (mapa) del nivel actual para poder modificarla.
+   */
+  private char[][] mapMatrix;
+
+  /**
+   * winSpots es una matriz de tipo int que permite almacenar las coordenadas de
+   * los lugares en los que las cajas deben colocarse para completar el nivel.
+   */
   private int[][] winSpots;
+
+  /**
+   * mapState es un atributo de tipo MapStates,
+   * el cual permite almacenar y obtener los movimientos del jugador.
+   */
+  private MapStates mapState;
+
+  /**
+   * power es un atributo de tipo PowerUp que constituye el powerup del juego Sokoban. 
+   * Ṕermite, mediante la implementación de sus metodos, la incorporación
+   * del poder dentro del juego.
+   */
+  private PowerUp power;
+
+  /**
+   * movementCounter es un atributo de tipo int que permite almacenar la cantidad de 
+   * movimientos realizados en un nivel.
+   */
+  private int movementCounter = 0;
+
+  /**
+   * levelId es un atributo de tipo int que permite identificar el 
+   * nivel actual del juego Sokoban.
+   */
   private int levelId = 0;
+
+  /**
+   * playerX es un atributo de tipo int que permite almacenar la posición
+   * en el X axis (columnas) del jugador.
+   */
   private int playerX;
+
+  /**
+   * playerY es un atributo de tipo int que permite almacenar la posición
+   * en el Y axis (filas) del jugador.
+   */
   private int playerY;
+
+  /**
+   * nextX es un atributo de tipo int que permite almacenar la coordenada de 
+   * un movimiento hacia una dirección específica para la validación del mismo.
+   */
   private int nextX;
+
+  /**
+   * nextY es un atributo de tipo int que permite almacenar la coordenada de
+   * un movimiento hacia una dirección específica para la validación del mismo.
+   */
   private int nextY;
+
+  /**
+   * changeMap es un atributo de tipo boolean que permite determinar si el mapa
+   * puede ser cambiado o no, dependiendo de su valor verdadero o falso, respectivamente.
+   */
   private boolean changeMap = false;
 
-  // Constructor de la clase.
+  /**
+   * powerUpState es un atributo de tipo boolean que permite determinar si el ícono
+   * del powerup sigue en el mapa, dependiendo de su valor verdadero o falso.
+   */
+  private boolean powerUpState = false;
+
+  /**
+   * input es un atributo de tipo Scanner que permite la lectura de datos desde 
+   * la entrada estándar.
+   */
+  private Scanner input;
+
+  /**
+   * Constructor de la clase. Inicializa el objeto tipo Scanner, el objeto tipo power
+   * y el objeto tipo mapState.
+   */
   public Game() {
-    input = new Scanner(System.in);
-    
+    this.input = new Scanner(System.in);
+    this.power = new PowerUp();
+    this.mapState = new MapStates();
   }
 
-  // Metodo donde corre el juego.
+  /**
+   * startGame es el método principal del juego Sokoban. Se encarga de manejar las
+   * funciones principales del juego, así como el manejor de los controles del jugador.
+   */
   public void startGame() {
     this.map = new Map("data/level01.txt");
     this.mapMatrix = new char[map.getRows()][map.getColumns()];
@@ -42,91 +119,115 @@ public class Game {
       this.mapMatrix = map.getMatrix();
       this.playerX = map.getPosX();
       this.playerY = map.getPosY();
-      cleanConsole();
-      //printLevel(); 
-      System.out.println("\n" + "Movimientos: " + this.movementCounter);
 
-      if(this.levelId == 2 && this.changeMap == true){
-        this.map = new Map("data/level02.txt");
+      cleanConsole();
+      printLevel(); 
+
+
+      this.powerUpState = power.powerOnMap(this.mapMatrix);
+      
+
+      System.out.println("\n" + "Movimientos: " + this.movementCounter);
+      if (!this.powerUpState) {
+        System.out.println("El poder está listo");
+      }
+
+      if (this.levelId == 1 && this.changeMap == true) {
+        this.map = new Map("data/level01.txt");
         this.changeMap = false;
         this.winSpots = map.getButtonPositions();
         this.movementCounter = 0;
 
-        cleanConsole();
-        System.out.println("""
-            ⠀⠀⠀⠀⠀⠀⠀⠀    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀    ⠀⠀⠀⣤⣿⠛⣿⠀⠀⠀⠀⣤⣿⢻⡇⠀
-      ⠀⠀⠀⠀⠀⠀    ⠀⠀⠀⠀⠀⣤⣿⡛⠀⣤⣿⣿⣤⣤⣿⣿⣤⢸⡇⠀
-      ⠀⠀    ⠀⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀
-          ⠀⠀⠀⠀⠀⠀⠀⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀   ¡Felicidades! Completaste el primer nivel.
-          ⢠⣼⣿⣿⣿⣿⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷    Presiona ENTER para continuar
-          ⢸⣿⣿⡟⠛⠛⢿⣿⣿⣿⣿⣿⣿⣿⣤⣤⣤⣿⣿⣿⣿⣤⣤⣼⣿⣿
-          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠋⠀
+        this.powerUpState = this.power.powerOnMap(this.map.getMatrix());
 
-            """);
+
+        cleanConsole();
+        continue;
+      }
+      if (this.levelId == 2 && this.changeMap == true) {
+        this.map = new Map("data/level02.txt");
+        this.changeMap = false;
+        this.winSpots = map.getButtonPositions();
+        final int moveAux = this.movementCounter;
+        this.movementCounter = 0;
+
+        this.powerUpState = this.power.powerOnMap(this.map.getMatrix());
+
+
+        cleanConsole();
+        System.out.println(String.format(""
+            +          
+        " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⠀⠀⠀⠀⠀⠀⠀⡄⠀⠀\n" +
+        " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⠛⣿⠀⠀⠀⠀⣤⣿⢻⡇⠀\n" +
+        " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⡛⠀⣤⣿⣿⣤⣤⣿⣿⣤⢸⡇⠀\n" +
+        " ⠀⠀⠀⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀   ¡Felicidades! Completaste el primer nivel.\n" +
+        " ⠀⠀⠀⠀⠀⠀⠀⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡗⠀    Te moviste " + moveAux + " veces.\n" +
+        "⢠⣼⣿⣿⣿⣿⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷     Presiona ENTER para continuar.\n" +
+        "⢸⣿⣿⡟⠛⠛⢿⣿⣿⣿⣿⣿⣿⣿⣤⣤⣤⣿⣿⣿⣿⣤⣤⣼⣿⣿ \n" +
+        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠋⠀ \n" +
+            ""));
         input.nextLine();
         String skip = input.nextLine();
         
         continue;
-      }
+      } else if (this.levelId == 3 && this.changeMap == true) {
 
-      else if (this.levelId == 3 && this.changeMap == true){
         this.map = new Map("data/level03.txt");
         this.changeMap = false;
         this.winSpots = map.getButtonPositions();
+        final int moveAux = this.movementCounter;
         this.movementCounter = 0;
 
-        cleanConsole();
-        System.out.println("""
-            ⠀⠀⠀⠀⠀⠀⠀⠀    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀    ⠀⠀⠀⣤⣿⠛⣿⠀⠀⠀⠀⣤⣿⢻⡇⠀
-      ⠀⠀⠀⠀⠀⠀    ⠀⠀⠀⠀⠀⣤⣿⡛⠀⣤⣿⣿⣤⣤⣿⣿⣤⢸⡇⠀
-      ⠀⠀    ⠀⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀
-          ⠀⠀⠀⠀⠀⠀⠀⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀   ¡Felicidades! Completaste el segundo nivel.
-          ⢠⣼⣿⣿⣿⣿⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷    Presiona ENTER para continuar
-          ⢸⣿⣿⡟⠛⠛⢿⣿⣿⣿⣿⣿⣿⣿⣤⣤⣤⣿⣿⣿⣿⣤⣤⣼⣿⣿
-          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠋⠀
+        this.powerUpState = this.power.powerOnMap(this.map.getMatrix());
 
-            """);
+        cleanConsole();
+        System.out.println(String.format(""+          
+        " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⠀⠀⠀⠀⠀⠀⠀⡄⠀⠀\n" +
+        " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⠛⣿⠀⠀⠀⠀⣤⣿⢻⡇⠀\n" +
+        " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⡛⠀⣤⣿⣿⣤⣤⣿⣿⣤⢸⡇⠀\n" +
+        " ⠀⠀⠀⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇   ⠀¡Felicidades! Completaste el segundo nivel.\n" +
+        " ⠀⠀⠀⠀⠀⠀⠀⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡗⠀    Te moviste " + moveAux + " veces.\n" +
+        "⢠⣼⣿⣿⣿⣿⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷     Presiona ENTER para continuar.\n" +
+        "⢸⣿⣿⡟⠛⠛⢿⣿⣿⣿⣿⣿⣿⣿⣤⣤⣤⣿⣿⣿⣿⣤⣤⣼⣿⣿ \n" +
+        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠋⠀ \n" +
+            ""));
+
+            
         input.nextLine();
         String skip = input.nextLine();  
         
         continue;
       } 
       
-      if(checkIfWin() && this.levelId<4){
+      if (checkIfWin() && this.levelId < 4) { 
         this.levelId += 1;
         this.changeMap = true;
 
         continue;
-      } else if(this.levelId>=4){
+      } else if (this.levelId >= 4) {
+        int moveAux = this.movementCounter;
         cleanConsole();
 
-        System.out.println("""
-            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⢀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⣀⣤⣴⠶⠿⠛⠛⠛⠛⠛⠛⠛⠿⠷⣶⣤⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⣠⡾⠟⠛⠛⠛⠿⣦⣄⠀⣠⣴⠿⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠻⢷⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⣼⡟⠀⠀⠀⠀⠀⠀⠈⢙⡿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⢰⣿⠀⠀⠀⠀⠀⠀⠀⠀⠉⠀⠀⠀⠀⠀⠀⠀⠀⣀⡀⠀⠀⠀⠀⠀⠀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣦⠀⠀⠀⠀⠀⠀⠀⠀
-⢸⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡎⠉⢱⡀⠀⠀⠀⠀⡜⠁⠹⡄⠀⠀⠀⠀⠀⠀⠀⠀⠹⣷⡀⠀⠀⠀⠀⠀⠀
-⠈⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⢸⡇⠀⠀⠀⢰⡇⠀⢠⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣷⡀⠀⠀⠀⠀⠀
-⠀⢹⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣶⣿⡇⠀⠀⠀⢸⣿⣶⣾⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⣧⠀⠀⠀⠀⠀¡Felicidades! Completaste el tercer nivel y ganaste el juego.
-⠀⠀⢻⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⡇⠀⠀⠀⠸⣿⣿⣿⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣆⠀⠀⠀⠀ Presiona ENTER para volver al menú principal.
-⠀⠀⠀⠹⣷⡴⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⠁⠀⠀⠀⠀⢿⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣷⡀⠀⠀
-⠀⠀⠀⠀⢸⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⠁⢠⣶⣶⣶⣦⠈⠛⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣷⡀⠀
-⠀⠀⠀⠀⢸⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣏⠀⢈⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⣇⠀
-⠀⠀⠀⠀⠘⣿⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠀
-⠀⠀⠀⠀⠀⢹⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⡟⠀
-⠀⠀⠀⠀⠀⠀⢿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣄⠀⠀⠀⣀⣴⡿⠁⠀
-⠀⠀⠀⠀⠀⠀⣸⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣨⣿⣿⡛⠛⠉⠀⠀⠀
-⠀⠀⠀⢀⣴⣿⠋⠁⠙⢧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⠏⠈⠙⠻⣶⣄⠀⠀⠀
-⠀⢀⣴⣿⣯⣴⡆⠀⠀⠀⠙⢦⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⠟⠁⠀⠀⢰⣶⣬⣻⣷⡀⠀
-⠀⣾⠏⢸⣿⠿⠃⠀⠀⠀⠀⠀⠙⠳⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠶⠋⠀⠀⠀⠀⠀⠈⠻⢿⡿⠹⣿⡀
-⢸⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠛⠲⢦⣤⣤⣀⣀⠀⢀⣀⣠⣤⣤⠶⠛⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣹⡇
-⠀⠻⣷⣄⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣠⣬⣿⠟⠛⠻⣿⣯⣥⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⣴⡿⠃
-⠀⠀⠀⠉⠛⠛⠿⠿⠶⠶⠶⠶⠶⠿⠿⠿⠟⠛⠛⠋⠉⠀⠀⠀⠀⠀⠉⠉⠛⠛⠻⠿⠿⠿⠶⠶⠶⠶⠶⠾⠿⠛⠛⠋⠁⠀⠀
-            """);
+        System.out.println(String.format(""+
+        "    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⢀⣤⠤⠤⠴⠤⢤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n" +
+        "  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡴⠚⠉⠀⠀⠀⠀⠀⠀⠀⠀⠉⠑⠲⣄⠀⠀⠀⠀⠀⠀ \n" +
+        "  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠞⢀⣄⠀⠀⣠⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣆⠀⠀⠀  \n" +
+        "  ⠀⠀⠀⠀⠀⠀⠀⠀⢠⠏⣾⣠⠎⠀⣸⠁⣸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⡆⠀⠀⠀       ¡Felicidades! \n" +
+        "  ⠀⠀⠀⠀⠀⠀⠀⢰⠃⣾⣿⡏⠀⢰⣿⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⡄⠀⠀ Completaste el tecer nivel en " + moveAux + " movimientos\n" + 
+        "  ⠀⠀⠀⠀⠀⠀⠀⣾⠷⠻⠟⠀⠀⠸⣿⠏⠀⠀⢠⣤⣤⣀⣀⠀⠀⠀⠀⠀⠀⠀⢱⠀⠀    y ganaste el juego\n" +
+        "  ⢠⡴⢦⣤⣄⠀⡇⠀⠀⠀⢰⣶⣶⡄⠀⠀⠀⠈⠛⠛⠯⠿⠃⠀⠀⠀⠀⠀⠀⢸⡘⠀⠀ \n" +
+        "  ⢸⣹⢿⣾⣹⢿⣿⠀⠀⠀⠀⠹⠏⠀⠀⠀⠀⠀⠀⠀⣀⣶⣆⣀⠀⠀⠀⠀⠀⠀⣿⡀⠀ \n" +
+        "  ⠘⣭⢷⣫⡽⣯⢿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⢶⣻⠽⣶⣫⣟⣷⡄⠀⠀⠀⠀⠘⢖⡀  \n" +
+        "  ⠀⠘⣯⢷⣻⣽⣻⣿⡄⠀⠀⠀⠀⠀⠀⢀⣼⣳⣻⢞⣟⣳⡽⣞⣳⢿⡀⠀⠀⠀⠀⠘⣡  \n" +
+        "  ⠀⠀⠈⢯⢷⣞⣷⣻⣿⣄⠀⠀⠀⠀⢠⣿⣳⡽⣳⣟⣾⡳⣿⠽⣯⣟⣧⠀⠀⠀⠀⠀⠸  \n" +
+        "  ⠀⠀⠀⠀⠙⢞⣾⣳⢿⣿⣷⢤⠀⠈⢿⣳⣳⢟⣳⡽⣶⣻⣽⡻⣗⣯⠷⡄⠀⠀⠀⠀⡬  \n" +
+        "  ⠀⠀⠀⠀⠀⠀⠱⢏⣿⡿⠁⠀⠉⠶⣸⣷⢏⡿⣷⢿⢷⡿⣶⢿⣹⡎⠁⠈⠳⠶⠶⠊⠀  \n" +
+        "  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠫⣿⣝⡷⣯⠿⣝⣯⡿⠋⠀⠀⠀⠀⠀⠀⠀⠀  \n" +
+        "  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠙⠛⠛⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀   \n" +
+            ""));
         this.input.nextLine();
+        this.levelId = 0;
+        this.changeMap = true;
         String skip = this.input.nextLine();
         cleanConsole();
         return;
@@ -162,37 +263,102 @@ public class Game {
           this.nextY = this.playerY;
           break;
         
+        case 'P':
+          if (!this.powerUpState) {
+            boolean validInput = false;
+            input.nextLine();
+            while (!validInput) {
+              cleanConsole();
+              this.power.printPowerUpScreen(this.mapMatrix);
+      
+              System.out.println("Utilizaste tu poder, puedes teletransportarte.");
+              System.out.println("Ingresa dos coordenadas del mapa (x y): ");
+              String coordRead = input.nextLine();
+              Scanner coordInput = new Scanner(coordRead);
+      
+              // Inicializa las coordenadas
+              int teleportX = 0;
+              int teleportY = 0;
+      
+              // Verifica la entrada
+              if (coordInput.hasNextInt()) {
+                teleportX = coordInput.nextInt();
+
+                if (coordInput.hasNextInt()) {
+                  teleportY = coordInput.nextInt();
+                      
+                  if (teleportX < map.getColumns() && teleportX >= 0 && teleportY < map.getRows()
+                       && teleportX >= 0) {
+
+                    if (this.mapMatrix[teleportY][teleportX] != '#' 
+                        && this.mapMatrix[teleportY][teleportX] != '▪') {
+
+                      map.teleportMove(teleportY, teleportX);
+                      validInput = true; // Ambas coordenadas son válidas.
+
+                    } else {
+                      System.out.println("La posición no es válida.");
+                    }
+
+                  } else {
+                    System.out.println("Las coordenadas son inválidas.");
+                    String skip = input.nextLine();
+                  }
+
+
+                } else {
+                  System.out.println("Entrada inválida. Debes ingresar dos números.");
+                  String skip = input.nextLine();
+                }
+              } else {
+                System.out.println("Entrada inválida. Debes ingresar dos números.");
+                String skip = input.nextLine();
+              }
+      
+              coordInput.close(); // Cierra el scanner.
+            }
+      
+          } else {
+            continue;
+          }
+          continue;
+
         case 'R':
-          map.replaceMap(mapState.getStates()); // verificar esto
-          this.movementCounter += 1;
+          if (mapState.getCounter() > 0) {
+            this.movementCounter += 1;
+          }
+          map.replaceMap(mapState.getStates()); 
+          this.powerUpState = power.powerOnMap(this.map.getMatrix());
+
           continue;
         
         case 'X':
 
-          if(this.levelId == 1){
+          if (this.levelId == 1) {
             this.map = new Map("data/level01.txt");
             this.winSpots = map.getButtonPositions();
             this.movementCounter = 0;
+            this.powerUpState = power.powerOnMap(this.map.getMatrix());
 
             continue;
 
-          }
-
-          else if(this.levelId == 2){
+          } else if (this.levelId == 2) {
             this.map = new Map("data/level02.txt");
             this.winSpots = map.getButtonPositions();
             this.movementCounter = 0;
+            this.powerUpState = power.powerOnMap(this.map.getMatrix());
+
             continue;
 
-          }
-          else if(this.levelId == 3){
+          } else if (this.levelId == 3) {
             this.map = new Map("data/level03.txt");
             this.winSpots = map.getButtonPositions();
             this.movementCounter = 0;
+            this.powerUpState = power.powerOnMap(this.map.getMatrix());
+
             continue;
 
-          }
-          else{
+          } else {
             continue;
           }
         
@@ -206,22 +372,26 @@ public class Game {
 
       // Si la siguiente casilla es una pared, evita un movimiento y pide un nuevo
       // input.
-      if (mapMatrix[this.nextY][this.nextX] == '#') {
+
+      if (this.mapMatrix[this.nextY][this.nextX] == '#') {
         continue;
       }
 
       // Si la siguiente casilla es una caja.
-      if (mapMatrix[this.nextY][this.nextX] == '▪') {
-        int nextCajaX = this.nextX + (this.nextX - playerX);
-        int nextCajaY = this.nextY + (this.nextY - playerY);
+      if (this.mapMatrix[this.nextY][this.nextX] == '▪') {
+        int nextCajaX = this.nextX + (this.nextX - this.playerX);
+        int nextCajaY = this.nextY + (this.nextY - this.playerY);
 
-        if (mapMatrix[nextCajaY][nextCajaX] != '#' && mapMatrix[nextCajaY][nextCajaX] != '▪') {
+        if (this.mapMatrix[nextCajaY][nextCajaX] != '#' && this.mapMatrix[nextCajaY][nextCajaX] 
+            != '▪' && this.mapMatrix[nextCajaY][nextCajaX] != '♥') {
+
           char[][] guardado = new char[map.getRows()][map.getColumns()];
-          for (int i=0; i<map.getRows(); i++){
-            for (int j=0; j<map.getColumns(); j++){
+          for (int i = 0; i < map.getRows(); i++) {
+            for (int j = 0; j < map.getColumns(); j++) {
               guardado[i][j] = this.mapMatrix[i][j];
             }
           }
+          
           
           mapState.setStates(guardado);
           map.playerMovement(movementKey, true); 
@@ -235,11 +405,13 @@ public class Game {
       } else {
 
         char[][] guardado = new char[map.getRows()][map.getColumns()];
-          for (int i=0; i<map.getRows(); i++){
-            for (int j=0; j<map.getColumns(); j++){
-              guardado[i][j] = this.mapMatrix[i][j];
-            }
+
+        for (int i = 0; i < map.getRows(); i++) {
+          for (int j = 0; j < map.getColumns(); j++) {
+            guardado[i][j] = this.mapMatrix[i][j];
           }
+        }
+
         mapState.setStates(guardado);
         map.playerMovement(movementKey, false); 
         this.movementCounter += 1;
@@ -250,6 +422,10 @@ public class Game {
 
   }
 
+  
+  /**
+   * El metodo printLevel se encarga de mostrar el mapa en la salida estandar.
+   */
   public void printLevel() {
     for (int i = 0; i < map.getRows(); i++) {
       for (int j = 0; j < map.getColumns(); j++) {
@@ -260,21 +436,32 @@ public class Game {
     }
   }
 
-  public boolean checkIfWin(){
+  /**
+  * El método checkIfWin verifica si todas las cajas están sobre los botones, 
+  * determinando si el jugador ha ganado. Retorna verdadero si ha ganado, 
+  * y falso en caso contrario.
+  *
+  * @return Devuelve verdadero falso.
+  */
+  public boolean checkIfWin() {
     int boxesOnButtons = 0;
-    for (int i=0; i<map.getButtonAmount(); i++){
+    for (int i = 0; i < map.getButtonAmount(); i++) {
       
-        if(mapMatrix[winSpots[i][0]][winSpots[i][1]] == '▪'){
-          boxesOnButtons += 1;
-        }
+      if (mapMatrix[winSpots[i][0]][winSpots[i][1]] == '▪') {
+        boxesOnButtons += 1;
+      }
         
-        if(boxesOnButtons == map.getButtonAmount()){
-          return true;
-        }
+      if (boxesOnButtons == map.getButtonAmount()) {
+        return true;
+      }
+
     }
     return false;
   }
 
+  /**
+   * El método cleanConsole permite limpiar la consola (salida estándar).
+   */
   public void cleanConsole() {
     System.out.print("\033[H\033[2J");
     System.out.flush();

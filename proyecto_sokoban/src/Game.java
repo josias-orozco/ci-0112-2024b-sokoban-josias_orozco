@@ -426,7 +426,7 @@ public class Game {
   /**
    * El metodo printLevel se encarga de mostrar el mapa en la salida estandar.
    */
-  public void printLevel() {
+  private void printLevel() {
     for (int i = 0; i < map.getRows(); i++) {
       for (int j = 0; j < map.getColumns(); j++) {
         System.out.print(mapMatrix[i][j]);
@@ -443,7 +443,7 @@ public class Game {
   *
   * @return Devuelve verdadero falso.
   */
-  public boolean checkIfWin() {
+  private boolean checkIfWin() {
     int boxesOnButtons = 0;
     for (int i = 0; i < map.getButtonAmount(); i++) {
       

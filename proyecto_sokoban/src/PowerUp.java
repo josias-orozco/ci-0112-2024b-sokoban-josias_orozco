@@ -5,6 +5,13 @@
  * @version 1.0
  */
 public class PowerUp {
+
+  /**
+   * Constructor por defecto de la clase PowerUp.
+   */
+  public PowerUp() { 
+  }
+
   /**
    * numeritos es un array de caracteres que almacena números subíndice para ser
    * utilizados en el mapa del powerup.
@@ -18,7 +25,7 @@ public class PowerUp {
    * @param numero Recibe un número normal.
    * @return Devuelve un número subíndice.
    */
-  public String transformNumber(int numero) {  // Transforma números normales en números pequeños.
+  private String transformNumber(int numero) {  // Transforma números normales en números pequeños.
     String cambio = "";
     String numStr = Integer.toString(numero);
     for (char digito : numStr.toCharArray()) {
@@ -64,7 +71,7 @@ public class PowerUp {
    * @return Duelve un true si el ícono sigue en el mapa o un false si el ícono
    ya no está en el mapa.
    */
-  public boolean  powerOnMap(char[][] matrix) {
+  public boolean powerOnMap(char[][] matrix) {
     for (int i = 0; i < matrix.length; i++) {
       for (int j = 0; j < matrix[i].length; j++) {
         if (matrix[i][j] == '♥') {

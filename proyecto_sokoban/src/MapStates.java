@@ -10,13 +10,20 @@ public class MapStates {
    * La variable states es un arreglo tridimensional que permite almacenar los
    * movimientos (matrices) del jugador.
    */
-  public char[][][] states = new char[10][][];
+  private char[][][] states = new char[10][][];
 
   /**
    * La variable counter permite determinar cuántos movimientos previos se han
    * almacenado.
    */
-  public int counter = 0;
+  private int counter = 0;
+
+  /**
+   * Constructor por defecto de la clase MapStates.
+   */
+  public MapStates() {
+
+  }
 
   /**
    * El metodo getStates permite obtener el movimiento (matriz) más reciente.

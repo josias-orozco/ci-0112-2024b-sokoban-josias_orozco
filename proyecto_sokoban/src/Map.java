@@ -169,8 +169,8 @@ public class Map {
     int[][] buttonPositions = new int[50][50];
 
     for (int i = 0; i < buttons.getButtonCounter(); i++) {
-      buttonPositions[i][0] = buttons.positions[i][0];
-      buttonPositions[i][1] = buttons.positions[i][1];
+      buttonPositions[i][0] = buttons.getPositions(i, 0);
+      buttonPositions[i][1] = buttons.getPositions(i, 1);
     }
     
     return buttonPositions;
@@ -198,7 +198,7 @@ public class Map {
   /**
    * El método playerPosition ubica la posicion del personaje en el mapa.
    */
-  public void playerPosition() { // Obtiene las coordenadas del jugador
+  private void playerPosition() { // Obtiene las coordenadas del jugador
     for (int i = 0; i < rows; i++) {
       for (int j = 0; j < columns; j++) {
         if (board[i][j] == '☻') {

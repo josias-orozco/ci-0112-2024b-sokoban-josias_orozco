@@ -67,15 +67,17 @@ public class Buttons {
   public int getButtonCounter() {
     return this.counter;
   }
+  
   /**
-   * El método getPositions devuelve una coordenada que encuentre almacenada en una posición de la matriz.
+   * El método getPositions devuelve una coordenada que encuentre almacenada
+   * en una posición de la matriz.
    *
    * @param row Recibe un número que representa una posición en las filas de la matriz.
    * @param column Recibe un número que representa una posición en las columnas de la matriz.
    *
    * @return Devuelve el valor numérico almacenado en la casilla determinada por row y column.
    */
-  public int getPositions (int row, int column) {
+  public int getPositions(int row, int column) {
     return this.positions[row][column];
   }
 }

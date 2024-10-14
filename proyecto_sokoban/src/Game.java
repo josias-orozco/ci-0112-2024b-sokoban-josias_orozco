@@ -138,6 +138,10 @@ public class Game {
         this.winSpots = map.getButtonPositions();
         this.movementCounter = 0;
 
+        char[][][] blankState = new char[10][][];
+        this.mapState.resetStates(blankState);
+        this.mapState.resetCounter();
+
         this.powerUpState = this.power.powerOnMap(this.map.getMatrix());
 
 
@@ -150,6 +154,10 @@ public class Game {
         this.winSpots = map.getButtonPositions();
         final int moveAux = this.movementCounter;
         this.movementCounter = 0;
+
+        char[][][] blankState = new char[10][][];
+        this.mapState.resetStates(blankState);
+        this.mapState.resetCounter();
 
         this.powerUpState = this.power.powerOnMap(this.map.getMatrix());
 
@@ -167,7 +175,7 @@ public class Game {
         "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠋⠀ \n" +
             ""));
         input.nextLine();
-        String skip = input.nextLine();
+        input.nextLine();
         
         continue;
       } else if (this.levelId == 3 && this.changeMap == true) {
@@ -177,6 +185,10 @@ public class Game {
         this.winSpots = map.getButtonPositions();
         final int moveAux = this.movementCounter;
         this.movementCounter = 0;
+
+        char[][][] blankState = new char[10][][];
+        this.mapState.resetStates(blankState);
+        this.mapState.resetCounter();
 
         this.powerUpState = this.power.powerOnMap(this.map.getMatrix());
 
@@ -194,7 +206,7 @@ public class Game {
 
             
         input.nextLine();
-        String skip = input.nextLine();  
+        input.nextLine();  
         
         continue;
       } 
@@ -228,7 +240,7 @@ public class Game {
         this.input.nextLine();
         this.levelId = 0;
         this.changeMap = true;
-        String skip = this.input.nextLine();
+        input.nextLine();
         cleanConsole();
         return;
 
@@ -291,10 +303,12 @@ public class Game {
                        && teleportX >= 0) {
 
                     if (this.mapMatrix[teleportY][teleportX] != '#' 
-                        && this.mapMatrix[teleportY][teleportX] != '▪') {
+                        && this.mapMatrix[teleportY][teleportX] != '▪'
+                        && this.mapMatrix[teleportY][teleportX] != '☻') {
 
                       map.teleportMove(teleportY, teleportX);
                       validInput = true; // Ambas coordenadas son válidas.
+                      this.movementCounter += 1;
 
                     } else {
                       System.out.println("La posición no es válida.");
@@ -302,17 +316,17 @@ public class Game {
 
                   } else {
                     System.out.println("Las coordenadas son inválidas.");
-                    String skip = input.nextLine();
+                    input.nextLine();
                   }
 
 
                 } else {
                   System.out.println("Entrada inválida. Debes ingresar dos números.");
-                  String skip = input.nextLine();
+                  input.nextLine();
                 }
               } else {
                 System.out.println("Entrada inválida. Debes ingresar dos números.");
-                String skip = input.nextLine();
+                input.nextLine();
               }
       
               coordInput.close(); // Cierra el scanner.
@@ -424,7 +438,7 @@ public class Game {
 
   
   /**
-   * El metodo printLevel se encarga de mostrar el mapa en la salida estandar.
+   * El método printLevel se encarga de mostrar el mapa en la salida estándar.
    */
   private void printLevel() {
     for (int i = 0; i < map.getRows(); i++) {

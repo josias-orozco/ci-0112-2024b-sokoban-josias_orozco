@@ -63,7 +63,7 @@ public class MapStates {
   }
 
   /**
-   * El metodo getCounter permite obtener la cantidad de movimientos almacenados.
+   * El método getCounter permite obtener la cantidad de movimientos almacenados.
    *
    * @return Devuelve el contador de movimientos almacenados.
    */
@@ -71,4 +71,20 @@ public class MapStates {
     return this.counter;
   }
 
+  /**
+   * El método resetStates permite borrar todos los estados previos almacenados.
+   *
+   * @param reset Recibe una matriz tridimensional tipo char en blanco.
+   */
+  public void resetStates(char[][][] reset) {
+    this.states = reset;
+  }
+
+  /**
+   * El método resetCounter permite reiniciar el contador de movimientos previos
+   * y establecerlo en 0.
+   */
+  public void resetCounter() {
+    this.counter = 0;
+  }
 }

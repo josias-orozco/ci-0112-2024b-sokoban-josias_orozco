@@ -1,0 +1,137 @@
+// Función principal de movimiento dentro del juego, una vez los movimientos sean validados.
+function playerMovement(movement, hayCaja) do // Recibe el valor char del último movimiento previamente validado
+    set aux = ' '                             // por la clase Game
+    set caja = ' '                            
+
+    if hayCaja do // Si hay una caja, se reemplaza la posición de la caja y, posteriormente, la del jugador.
+        switch movement do
+            case 'W':
+                set caja = ' '
+                set board[posY - 2][posX] = board[posY - 1][posX]
+                set board[posY - 1][posX] = caja
+
+                set aux = ' '
+                set board[posY - 1][posX] = board[posY][posX]
+
+                if buttons.isButton(posY, posX) do
+                    set board[posY][posX] = '•'     // Se hace, además, una verificación en caso de que la última posición
+                else                                // fuera la de un botón. Para eso se utiliza la clase Buttons.
+                    set board[posY][posX] = aux
+                end
+
+                set posY = posY - 1
+                break
+
+            case 'A':
+                set caja = ' '
+                set board[posY][posX - 2] = board[posY][posX - 1]
+                set board[posY][posX - 1] = caja
+
+                set aux = ' '
+                set board[posY][posX - 1] = board[posY][posX]
+
+                if buttons.isButton(posY, posX) do
+                    set board[posY][posX] = '•'
+                else
+                    set board[posY][posX] = aux
+                end
+
+                set posX = posX - 1
+                break
+
+            case 'S':
+                set caja = ' '
+                set board[posY + 2][posX] = board[posY + 1][posX]
+                set board[posY + 1][posX] = caja
+
+                set aux = ' '
+                set board[posY + 1][posX] = board[posY][posX]
+
+                if buttons.isButton(posY, posX) do
+                    set board[posY][posX] = '•'
+                else
+                    set board[posY][posX] = aux
+                end
+
+                set posY = posY + 1
+                break
+
+            case 'D':
+                set caja = ' '
+                set board[posY][posX + 2] = board[posY][posX + 1]
+                set board[posY][posX + 1] = caja
+
+                set aux = ' '
+                set board[posY][posX + 1] = board[posY][posX]
+
+                if buttons.isButton(posY, posX) do
+                    set board[posY][posX] = '•'
+                else
+                    set board[posY][posX] = aux
+                end
+
+                set posX = posX + 1
+                break
+
+            default:
+                break
+        end
+    else if not hayCaja             // Movimiento en caso de no haber una caja
+        switch movement do       // Se realiza el cambio de posición del jugador unicamente.
+            case 'W':
+                set aux = ' '
+                set board[posY - 1][posX] = board[posY][posX]
+
+                if buttons.isButton(posY, posX) do
+                    set board[posY][posX] = '•'
+                else
+                    set board[posY][posX] = aux
+                end
+
+                set posY = posY - 1
+                break
+
+            case 'A':
+                set aux = ' '
+                set board[posY][posX - 1] = board[posY][posX]
+
+                if buttons.isButton(posY, posX) do
+                    set board[posY][posX] = '•'
+                else
+                    set board[posY][posX] = aux
+                end
+
+                set posX = posX - 1
+                break
+
+            case 'S':
+                set aux = ' '
+                set board[posY + 1][posX] = board[posY][posX]
+
+                if buttons.isButton(posY, posX) do
+                    set board[posY][posX] = '•'
+                else
+                    set board[posY][posX] = aux
+                end
+
+                set posY = posY + 1
+                break
+
+            case 'D':
+                set aux = ' '
+                set board[posY][posX + 1] = board[posY][posX]
+
+                if buttons.isButton(posY, posX) do
+                    set board[posY][posX] = '•'
+                else
+                    set board[posY][posX] = aux
+                end
+
+                set posX = posX + 1
+                break
+
+            default:
+                break
+        end
+    end
+end

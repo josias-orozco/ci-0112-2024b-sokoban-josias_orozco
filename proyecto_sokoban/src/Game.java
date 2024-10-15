@@ -312,6 +312,7 @@ public class Game {
 
                     } else {
                       System.out.println("La posición no es válida.");
+                      input.nextLine();
                     }
 
                   } else {

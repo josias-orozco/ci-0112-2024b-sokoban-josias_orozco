@@ -1,0 +1,33 @@
+set positions = new int[50][50] // Almacena las coordenadas de los botones.
+set counter = 0 // Contador de botones
+
+// Recibe una coordenada y la almacena
+function setButtons(row, column) do
+    set positions[counter][0] = row
+    set positions[counter][1] = column
+    set counter = counter + 1
+end
+
+// Verifica si una coordenada es un boton en el mapa.
+function isButton(row, column) do
+    for i = 0 to counter - 1 do
+        set buttonY = positions[i][0]
+        set buttonX = positions[i][1]
+
+        if buttonY == row and buttonX == column do
+            return true
+        end
+    end
+    return false
+end 
+
+// Regresa el contador de botones en el mapa.
+function getButtonCounter() do
+    return counter
+end
+
+// Regresa una coordenada almacenada en una casilla de la matriz.
+function getPositions(row, column) do
+    return positions[row][column]
+end
+

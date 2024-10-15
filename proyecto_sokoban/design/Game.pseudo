@@ -1,0 +1,142 @@
+// Algoritmos principales de la clase Game, proporcionan el control del juego
+// mediante la entrada del usuario.
+input movementKey
+set movementKey = uppercase(movementKey) 
+
+while true do
+    switch movementKey do // Verifica la instrucción ingresada.
+
+        case 'W':
+            set nextX = playerX
+            set nextY = playerY - 1
+            break
+
+        case 'A':
+            set nextX = playerX - 1
+            set nextY = playerY
+            break
+
+        case 'S':
+            set nextX = playerX
+            set nextY = playerY + 1
+            break
+
+        case 'D':
+            set nextX = playerX + 1
+            set nextY = playerY
+            break
+
+            case 'P':   // Instrucción para el powerup
+            if not powerUpState do
+                set validInput = false  // Boolean para determinar si el input es válido
+                input.nextLine()
+        
+                while not validInput do
+                    cleanConsole()
+                    power.printPowerUpScreen(mapMatrix)
+        
+                    print "Utilizaste tu poder, puedes teletransportarte."
+                    print "Ingresa dos coordenadas del mapa (x y): "
+                    set coordRead = input.nextLine()
+                    set coordInput = new Scanner(coordRead)
+        
+                    set teleportX = 0
+                    set teleportY = 0
+        
+                    // Verifica si la entrada es válida.
+                    if coordInput.hasNextInt() do
+                        set teleportX = coordInput.nextInt()
+        
+                        if coordInput.hasNextInt() do
+                            set teleportY = coordInput.nextInt()
+        
+                            if teleportX < map.getColumns() and teleportX >= 0 and
+                               teleportY < map.getRows() and teleportY >= 0 do
+        
+                                if mapMatrix[teleportY][teleportX] != '#' and
+                                   mapMatrix[teleportY][teleportX] != '▪' and
+                                   mapMatrix[teleportY][teleportX] != '☻' do
+        
+                                    map.teleportMove(teleportY, teleportX)
+                                    set validInput = true  // Ambas coordenadas son válidas.
+                                    set movementCounter = movementCounter + 1
+        
+                                else do
+                                    print "La posición no es válida."   // El teleport fue a la posicion actual, una caja o una pared.
+                                    input.nextLine()
+                                end
+        
+                            else do
+                                print "Las coordenadas son inválidas."  // Se sale de la matriz.
+                                input.nextLine()
+                            end
+        
+                        else do
+                            print "Entrada inválida. Debes ingresar dos números." // Entrada inválida.
+                            input.nextLine()
+                        end
+        
+                    else do
+                        print "Entrada inválida. Debes ingresar dos números." // Entrada inválida
+                        input.nextLine()
+                    end
+        
+                    coordInput.close()  // Cierra el scanner.
+                end
+        
+            else do
+                continue
+            end
+        
+        continue
+
+        case 'R': // Control para regresar un movimiento.
+            if mapState.counter > 0 do
+                increment movementCounter
+            end
+            map.replaceMap(mapState.states)
+            set powerUpState = power.powerOnMap(map.matrix)
+            continue
+
+        case 'X': // Control para reiniciar el nivel, dependiendo del ID del mapa actual.
+            if levelId == 1 do
+                set map = new Map("data/level01.txt")
+            else if levelId == 2 do
+                set map = new Map("data/level02.txt")
+            else if levelId == 3 do
+                set map = new Map("data/level03.txt")
+            end
+            set winSpots = map.getButtonPositions()
+            set movementCounter = 0
+            set powerUpState = power.powerOnMap(map.matrix)
+            continue
+
+        case 'F':   // Control para salir del juego.
+            clear_console()
+            return
+
+        default:
+            continue
+    end
+
+    if mapMatrix[nextY][nextX] == '#' do    // Si hay una pared, el movimiento es inválido.
+        continue
+    end
+
+    if mapMatrix[nextY][nextX] == '▪' do            // Si hay una caja, verifica si el movimiento de la misma esta bloqueado.
+        set nextBoxX = nextX + (nextX - playerX)    // La empuja si hay espacio, de lo contrario, no se mueve.
+        set nextBoxY = nextY + (nextY - playerY)
+
+        if mapMatrix[nextBoxY][nextBoxX] not in ['#', '▪', '♥'] do
+            call saveMapState() // Guarda el movomiento.
+            map.playerMovement(movementKey, true)
+            increment movementCounter
+        else
+            continue
+        end
+    else
+        call saveMapState() // Guarda el movomiento.
+        map.playerMovement(movementKey, false)
+        increment movementCounter
+    end
+end

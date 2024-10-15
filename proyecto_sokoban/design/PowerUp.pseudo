@@ -1,0 +1,54 @@
+
+// Array de números subíndice
+set numeritos = ['₀', '₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈', '₉']
+
+// Transforma números normales en subíndice.
+function transformNumber(numero) do
+    set cambio = ""
+    set numStr = toString(numero)
+
+    foreach digito in numStr.toCharArray() do
+        set cambio = cambio + numeritos[digito - '0']
+    end
+
+    return cambio
+end
+
+// Imprime la matriz con sus coordenadas para el powerup
+function printPowerUpScreen(matrix) do
+    print "  "  # 
+
+    for i = 0 to length(matrix[0]) - 1 do
+        print transformNumber(i)
+    end
+    print "🅇"
+    print "\n"
+
+
+    for i = 0 to length(matrix) - 1 do
+        print transformNumber(i) + " "
+
+        for j = 0 to length(matrix[i]) - 1 do
+            print matrix[i][j]
+        end
+
+        print "\n"
+    end
+
+    print "🅈"
+    print "\n"
+end
+
+// Obtiene una matriz y devuelve verdadero o falso en caso de encontrar o no
+// el ícono del powerup en el mapa.
+function powerOnMap(matrix) do
+    for i = 0 to length(matrix) - 1 do
+        for j = 0 to length(matrix[i]) - 1 do
+            if matrix[i][j] == '♥' do
+                return true
+            end
+        end
+    end
+
+    return false
+end

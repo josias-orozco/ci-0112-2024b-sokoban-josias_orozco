@@ -1,0 +1,30 @@
+set states = new char[][][]  // Array tridimensonal para almacenar matrices (movimientos).
+set counter = 0 // Contador de movimientos.
+
+// Obtiene el movimiento más reciente.
+function getStates() do
+    if counter == 0 do
+        return null // Evita un ArrayIndexOutOfBounds
+    end
+
+    set recentState = states[counter - 1]
+    set counter = counter - 1
+
+    return recentState
+end
+
+// Recibe una matriz para ser almacenada.
+// Almacena de forma dinámica hasta llegar al limite de 10
+// Después desplaza la matriz a la izquierda para hacer un nuevo espacio
+function setStates(matriz) do
+    if counter < length(states) do
+        set states[counter] = matriz
+        set counter = counter + 1
+    else
+        for i = 1 to length(states) - 1 do
+            set states[i - 1] = states[i]
+        end
+
+        set states[counter - 1] = matriz
+    end
+end

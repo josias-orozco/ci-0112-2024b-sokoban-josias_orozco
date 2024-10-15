@@ -64,7 +64,7 @@ public class Menu {
               -Puede salir del juego y regresar al menú principal colocando una
                'F' en la entrada y presionando ENTER.
               
-              -Puede utilizar el poder, una vez recogido en el mapa, colocando 
+              -Puede utilizar el poder, una vez recogido en el mapa (ícono ♥), colocando 
                una 'P' en la entrada y presionando ENTER.
                
               Presione ENTER para regresar al menú principal

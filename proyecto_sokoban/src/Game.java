@@ -282,7 +282,8 @@ public class Game {
             while (!validInput) {
               cleanConsole();
               this.power.printPowerUpScreen(this.mapMatrix);
-      
+              
+              System.out.println();
               System.out.println("Utilizaste tu poder, puedes teletransportarte.");
               System.out.println("Ingresa dos coordenadas del mapa (x y): ");
               String coordRead = input.nextLine();

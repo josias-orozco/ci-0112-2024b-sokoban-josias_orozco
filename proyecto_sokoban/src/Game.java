@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 /** 
- * La clase Game se de manejar los movimientos del jugador, además de los 
+ * La clase Game se encarga de manejar los movimientos del jugador, además de los 
  * distintos controles del juego.
  *
  * @author Josías Orozco Rivera

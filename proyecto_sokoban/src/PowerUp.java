@@ -1,5 +1,6 @@
 /**
- * La clase PowerUp permite utilizar y operar el powerup dentro del juego Sokoban.
+ * La clase PowerUp permite utilizar y operar el powerup dentro del
+ * juego Sokoban.
  *
  * @author Josías Orozco Rivera
  * @version 1.0
@@ -9,14 +10,13 @@ public class PowerUp {
   /**
    * Constructor por defecto de la clase PowerUp.
    */
-  public PowerUp() { 
-  }
+  public PowerUp() { }
 
   /**
    * numeritos es un array de caracteres que almacena números subíndice para ser
    * utilizados en el mapa del powerup.
    */
-  private char[] numeritos = { '₀', '₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈', '₉' };
+  private char[] numeritos = {'₀', '₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈', '₉'};
 
   /**
    * El método transformNumber permite transformar números normales en subíndice
@@ -25,7 +25,7 @@ public class PowerUp {
    * @param numero Recibe un número normal.
    * @return Devuelve un número subíndice.
    */
-  private String transformNumber(int numero) {  // Transforma números normales en números pequeños.
+  private String transformNumber(final int numero) {
     String cambio = "";
     String numStr = Integer.toString(numero);
     for (char digito : numStr.toCharArray()) {
@@ -40,11 +40,12 @@ public class PowerUp {
    *
    * @param matrix Recibe un mapa (matriz).
    */
-  public void printPowerUpScreen(char[][] matrix) {
+  public void printPowerUpScreen(final char[][] matrix) {
     // Imprime el mapa actual del juego, pero con números para
     // ayudar a visualizar las coordenadas del PowerUp.
 
-    System.out.print("  "); // Empieza con dos espacios para alinear los numeros inferiores
+    // Empieza con dos espacios para alinear los numeros inferiores
+    System.out.print("  ");
     for (int i = 0; i < matrix[0].length; i++) {
       System.out.print(transformNumber(i));
     }
@@ -64,14 +65,14 @@ public class PowerUp {
   }
 
   /**
-   * El método powerOnMap recibe un mapa (matriz) y permite determinar si el ícono del
-   * powerup se encuentra en dicho mapa (matriz).
+   * El método powerOnMap recibe un mapa (matriz) y permite determinar si el
+   * ícono del powerup se encuentra en dicho mapa (matriz).
    *
    * @param matrix Recibe un mapa (matriz).
    * @return Duelve un true si el ícono sigue en el mapa o un false si el ícono
    ya no está en el mapa.
    */
-  public boolean powerOnMap(char[][] matrix) {
+  public boolean powerOnMap(final char[][] matrix) {
     for (int i = 0; i < matrix.length; i++) {
       for (int j = 0; j < matrix[i].length; j++) {
         if (matrix[i][j] == '♥') {

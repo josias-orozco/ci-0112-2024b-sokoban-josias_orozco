@@ -1,6 +1,6 @@
 /**
- * La clase MapStates permite almacenar y devolver movimientos anteriores (matrices) del
- * jugador.
+ * La clase MapStates permite almacenar y devolver movimientos anteriores
+ * (matrices) del jugador.
  *
  *@author Josías Orozco Rivera
  *@version 1.0
@@ -46,7 +46,7 @@ public class MapStates {
    *
    * @param matriz Recibe una matriz de tipo char.
    */
-  public void setStates(char[][] matriz) {
+  public void setStates(final char[][] matriz) {
     if (this.counter < this.states.length) {
 
       this.states[this.counter] = matriz;
@@ -63,7 +63,8 @@ public class MapStates {
   }
 
   /**
-   * El método getCounter permite obtener la cantidad de movimientos almacenados.
+   * El método getCounter permite obtener la cantidad de movimientos
+   * almacenados.
    *
    * @return Devuelve el contador de movimientos almacenados.
    */
@@ -76,7 +77,7 @@ public class MapStates {
    *
    * @param reset Recibe una matriz tridimensional tipo char en blanco.
    */
-  public void resetStates(char[][][] reset) {
+  public void resetStates(final char[][][] reset) {
     this.states = reset;
   }
 

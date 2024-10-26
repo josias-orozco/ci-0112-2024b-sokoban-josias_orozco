@@ -4,7 +4,7 @@
  * @author Josías Orozco Rivera
  * @version 1.0
  */
-public class Main {
+public final class Main {
   /**
    * Método main inicia la ejecución del programa.
    *
@@ -16,6 +16,7 @@ public class Main {
     menu.run();
     menu.close();
 
-  
+
   }
+  private Main() { }
 }

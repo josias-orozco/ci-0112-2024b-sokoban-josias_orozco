@@ -8,7 +8,7 @@ import java.util.Scanner;
  *
  * @author Josías Orozco Rivera
  * @version 1.0
- * 
+ *
  */
 public class Map {
   /**
@@ -29,34 +29,37 @@ public class Map {
   private char[][] board;
 
   /**
-   * rows es una variable de tipo int que permite almacenar la cantidad de filas de la matriz.
+   * rows es una variable de tipo int que permite almacenar la cantidad de filas
+   * de la matriz.
    */
   private int rows;
 
   /**
-   * columns es una variable de tipo int que permite almacenar la cantidad de columnas
-   * de la matriz.
+   * columns es una variable de tipo int que permite almacenar
+   * la cantidad de columnas de la matriz.
    */
   private int columns;
 
   /**
-   * posX es una variable de tipo int que permite almacenar la posicion en el X axis
-   * del personaje (columnas).
+   * posX es una variable de tipo int que permite almacenar la posicion
+   * en el X axis del personaje (columnas).
    */
   private int posX;
 
   /**
-   * posY es una variable de tipo int que permite almacenar la posicion en el Y axis
-   * del personaje (filas).
+   * posY es una variable de tipo int que permite almacenar la posicion
+   * en el Y axis del personaje (filas).
    */
   private int posY;
 
   /**
-   * Constructor de la clase. Crea un mapa del juego a partir de la lectura de un txt.
-   * Carga el nivel, obtiene la posicion inicial del jugador y envía los botones del
-   * mapa a un objeto de tipo Buttons.
+   * Constructor de la clase. Crea un mapa del juego a partir de la
+   * lectura de un txt.
+   * Carga el nivel, obtiene la posicion inicial del jugador y envía los
+   * botones del mapa a un objeto de tipo Buttons.
    *
-   * @param path Recibe una dirección de un archivo txt desde el cual se carga el nivel.
+   * @param path Recibe una dirección de un archivo txt desde el cual se
+   * carga el nivel.
    */
   public Map(final String path) { // Constructor de la clase.
     loadLevel(path);
@@ -65,10 +68,11 @@ public class Map {
   }
 
   /**
-   * El método loadLevel carga un archivo txt desde una dirección y 
+   * El método loadLevel carga un archivo txt desde una dirección y
    * lo transforma en una matriz.
    *
-   * @param path Recibe una dirección de un archivo txt desde el cual se carga el nivel.
+   * @param path Recibe una dirección de un archivo txt desde el cual
+   * se carga el nivel.
    */
   private void loadLevel(final String path) {
     File file = new File(path);
@@ -105,7 +109,8 @@ public class Map {
   }
 
   /**
-   * El método getRows permite obtener la cantidad de columnas del mapa (matriz).
+   * El método getRows permite obtener la cantidad de
+   * columnas del mapa (matriz).
    *
    * @return Devuelve la cantidad de columnas del mapa (matriz).
    */
@@ -123,7 +128,8 @@ public class Map {
   }
 
   /**
-   * El método getPosX permite obtener la posición en el X axis (columnas) del jugador.
+   * El método getPosX permite obtener la posición en el X axis (columnas)
+   * del jugador.
    *
    * @return Devuelve la coordenada en el X axis (columnas) del jugador.
    */
@@ -132,7 +138,8 @@ public class Map {
   }
 
   /**
-   * El método getPosY permite obtener la posición en el Y axis (filas) del jugador.
+   * El método getPosY permite obtener la posición en el
+   * Y axis (filas) del jugador.
    *
    * @return Devuelve la coordenada en el Y axis (filas) del jugador.
    */
@@ -142,37 +149,34 @@ public class Map {
   }
 
   /**
-   * El método sendButtons permite obtener las coordenadas de los botones del mapa para,
-   * posteriormente, enviarlas al objeto tipo Buttons.
+   * El método sendButtons permite obtener las coordenadas de los botones del
+   * mapa para, posteriormente, enviarlas al objeto tipo Buttons.
    */
   private void sendButtons() {
     for (int i = 0; i < this.rows; i++) {
       for (int j = 0; j < this.columns; j++) {
         if (this.board[i][j] == '•') {
-          buttons.setButtons(i, j); 
+          buttons.setButtons(i, j);
 
-
-        } 
-
+        }
       }
     }
-
   }
 
   /**
-   * El método getButtonPositions crea una matriz con las coordenadas de los botones
-   * en el mapa.
+   * El método getButtonPositions crea una matriz con las coordenadas
+   * de los botones  en el mapa.
    *
    * @return Duelve una matriz con las coordenadas de los botones.
    */
-  public int[][] getButtonPositions() { // Crea una matriz que posee la posición de los botones. 
+  public int[][] getButtonPositions() {
     int[][] buttonPositions = new int[50][50];
 
     for (int i = 0; i < buttons.getButtonCounter(); i++) {
       buttonPositions[i][0] = buttons.getPositions(i, 0);
       buttonPositions[i][1] = buttons.getPositions(i, 1);
     }
-    
+
     return buttonPositions;
   }
 
@@ -183,7 +187,7 @@ public class Map {
    * @param row Recibe la coordenada en el Y axis (filas).
    * @param column Recibe la coordenada en el X axis (columnas).
    */
-  public void teleportMove(int row, int column) {
+  public void teleportMove(final int row, final int column) {
     char aux = ' ';
     this.board[row][column] = this.board[posY][posX];
     if (buttons.isButton(posY, posX)) {
@@ -215,7 +219,7 @@ public class Map {
    *
    * @param matriz Recibe una matriz de tipo char.
    */
-  public void replaceMap(char[][] matriz) {
+  public void replaceMap(final char[][] matriz) {
     if (matriz == null) {
       return;
     }
@@ -225,7 +229,8 @@ public class Map {
   }
 
   /**
-   * El método getButtonAmount permite obtener la cantidad de botones en el mapa (matriz).
+   * El método getButtonAmount permite obtener la
+   * cantidad de botones en el mapa (matriz).
    *
    * @return Devuelve la cantidad de botones en el mapa (matriz).
    */
@@ -236,9 +241,10 @@ public class Map {
 
 
   /**
-   * El metodo playerMovement controla el movimiento del jugador una vez que el movimiento
-   * deseado sea verificado por la clase Game. Se encarga de mover al jugador a 
-   * lo largo de la matriz, asi como su capacidad de empujar cajas.
+   * El metodo playerMovement controla el movimiento
+   * del jugador una vez que el movimiento deseado sea verificado por la clase
+   * Game. Se encarga de mover al jugador a lo largo de la matriz, asi
+   * como su capacidad de empujar cajas.
    *
    * @param movement Recibe la tecla (w,a,s,d) del usuario.
    * @param hayCaja REcibe true o false para indicar si el movimiento involucra
@@ -254,11 +260,14 @@ public class Map {
         case 'W':
 
           caja = ' ';
-          this.board[this.posY - 2][this.posX] = this.board[this.posY - 1][this.posX];
+          this.board[this.posY - 2][this.posX]
+          = this.board[this.posY - 1][this.posX];
+
           this.board[this.posY - 1][this.posX] = caja;
 
           aux = ' ';
-          this.board[this.posY - 1][this.posX] = this.board[this.posY][this.posX];
+          this.board[this.posY - 1][this.posX]
+          = this.board[this.posY][this.posX];
 
           if (buttons.isButton(this.posY, this.posX)) {
             this.board[this.posY][this.posX] = '•';
@@ -274,11 +283,14 @@ public class Map {
         case 'A':
 
           caja = ' ';
-          this.board[this.posY][this.posX - 2] = this.board[this.posY][this.posX - 1];
+          this.board[this.posY][this.posX - 2]
+          = this.board[this.posY][this.posX - 1];
+
           this.board[this.posY][this.posX - 1] = caja;
 
           aux = ' ';
-          this.board[this.posY][this.posX - 1] = this.board[this.posY][this.posX];
+          this.board[this.posY][this.posX - 1]
+          = this.board[this.posY][this.posX];
 
           if (buttons.isButton(this.posY, this.posX)) {
             this.board[this.posY][this.posX] = '•';
@@ -294,11 +306,14 @@ public class Map {
         case 'S':
 
           caja = ' ';
-          this.board[this.posY + 2][this.posX] = this.board[this.posY + 1][this.posX];
+          this.board[this.posY + 2][this.posX]
+          = this.board[this.posY + 1][this.posX];
+
           this.board[this.posY + 1][this.posX] = caja;
 
           aux = ' ';
-          this.board[this.posY + 1][this.posX] = this.board[this.posY][this.posX];
+          this.board[this.posY + 1][this.posX]
+          = this.board[this.posY][this.posX];
 
           if (buttons.isButton(this.posY, this.posX)) {
             this.board[this.posY][this.posX] = '•';
@@ -314,11 +329,14 @@ public class Map {
         case 'D':
 
           caja = ' ';
-          this.board[this.posY][this.posX + 2] = this.board[this.posY][this.posX + 1];
+          this.board[this.posY][this.posX + 2]
+          = this.board[this.posY][this.posX + 1];
+
           this.board[this.posY][this.posX + 1] = caja;
 
           aux = ' ';
-          this.board[this.posY][this.posX + 1] = this.board[this.posY][this.posX];
+          this.board[this.posY][this.posX + 1]
+          = this.board[this.posY][this.posX];
 
           if (buttons.isButton(this.posY, this.posX)) {
             this.board[this.posY][this.posX] = '•';
@@ -330,18 +348,19 @@ public class Map {
 
           this.posX += 1;
           break;
-        
+
         default:
           break;
 
       }
-      
+
       // Movimiento si no hay una caja
     } else if (!hayCaja) {
       switch (movement) {
         case 'W':
           aux = ' ';
-          this.board[this.posY - 1][this.posX] = this.board[this.posY][this.posX];
+          this.board[this.posY - 1][this.posX]
+          = this.board[this.posY][this.posX];
 
           if (buttons.isButton(this.posY, this.posX)) {
             this.board[this.posY][this.posX] = '•';
@@ -356,7 +375,8 @@ public class Map {
 
         case 'A':
           aux = ' ';
-          this.board[this.posY][this.posX - 1] = this.board[this.posY][this.posX];
+          this.board[this.posY][this.posX - 1]
+          = this.board[this.posY][this.posX];
 
           if (buttons.isButton(this.posY, this.posX)) {
             this.board[this.posY][this.posX] = '•';
@@ -371,7 +391,8 @@ public class Map {
 
         case 'S':
           aux = ' ';
-          this.board[this.posY + 1][this.posX] = this.board[this.posY][this.posX];
+          this.board[this.posY + 1][this.posX]
+          = this.board[this.posY][this.posX];
 
           if (buttons.isButton(this.posY, this.posX)) {
             this.board[this.posY][this.posX] = '•';
@@ -386,7 +407,8 @@ public class Map {
 
         case 'D':
           aux = ' ';
-          this.board[this.posY][this.posX + 1] = this.board[this.posY][this.posX];
+          this.board[this.posY][this.posX + 1]
+          = this.board[this.posY][this.posX];
 
           if (buttons.isButton(this.posY, this.posX)) {
             this.board[this.posY][this.posX] = '•';
@@ -398,12 +420,11 @@ public class Map {
 
           this.posX += 1;
           break;
-        
+
         default:
           break;
 
       }
     }
   }
-
 }

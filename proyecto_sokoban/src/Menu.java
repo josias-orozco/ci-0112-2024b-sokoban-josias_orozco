@@ -13,10 +13,10 @@ public class Menu {
   private Scanner input;
 
   /**
-   * Variable de tipo Game que contiene al juego Sokoban. 
+   * Variable de tipo Game que contiene al juego Sokoban.
    */
   private Game sokoban;
-  
+
   /**
    * Método start inicia la variable tipo Scanner y la variable tipo Game.
    */
@@ -48,14 +48,14 @@ public class Menu {
 
         case 2:
           sokoban.cleanConsole();
-          
+
           System.out.println("""
-              
-              -El movimiento se controla con las teclas W,A,S,D. 
+
+              -El movimiento se controla con las teclas W,A,S,D.
                Debe colocarlas en la entrada y presionar ENTER para registar un
                movimiento.
 
-              -Puede reiniciar el nivel en cualquier momento colocando una 'X' 
+              -Puede reiniciar el nivel en cualquier momento colocando una 'X'
                en la entrada y presionando ENTER.
 
               -Puede regresar hasta 10 movimientos previos colocando una 'R' en
@@ -63,23 +63,23 @@ public class Menu {
 
               -Puede salir del juego y regresar al menú principal colocando una
                'F' en la entrada y presionando ENTER.
-              
-              -Puede utilizar el poder, una vez recogido en el mapa (ícono ♥), colocando 
-               una 'P' en la entrada y presionando ENTER.
-               
+
+              -Puede utilizar el poder, una vez recogido en el mapa (ícono ♥),
+               colocando una 'P' en la entrada y presionando ENTER.
+
               Presione ENTER para regresar al menú principal
               """);
           this.input.nextLine();
-          input.nextLine(); 
-            
+          input.nextLine();
+
           break;
-        
+
         case 3:
           sokoban.cleanConsole();
           System.out.println("""
               Autor: Josías Orozco Rivera C4I127
               Correo: josias.orozco@ucr.ac.cr
-              
+
               Presione ENTER para regresar al menú principal
               """);
           this.input.nextLine();
@@ -87,16 +87,14 @@ public class Menu {
           break;
 
         case 4:
-        
+
           return;
-          
+
         default:
           continue;
 
       }
     }
-
-    
   }
 
   /**
@@ -105,5 +103,4 @@ public class Menu {
   public void close() {
     this.input.close();
   }
-
 }

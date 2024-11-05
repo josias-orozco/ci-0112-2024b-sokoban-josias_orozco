@@ -19,10 +19,9 @@ an.
      `cd src`
    - Compile los archivos **.java** presentes en el directiorio con el comando: `javac src/*.java -d build/`
    - Convierta todos los archivos **.class** presentes en build en un **.jar** con el comando: `jar cfe bin/Sokoban.jar Main -C build .`
-   - Ejecute el **.jar** con el comando: `java -jar bin/Sokoban.jar`
 
 2. **Ejecutar el programa**
-   - Una vez que la compilación sea exitosa, puede ejecutar el juego con el siguiente comando: `java Main`
+   - Una vez que la compilación sea exitosa, puede ejecutar el juego (**.jar**) con el siguiente comando: `java -jar bin/Sokoban.jar`
 
 3. **Una vez iniciado el programa**
    - Al iniciar el programa, se le mostrará el siguiente menú:

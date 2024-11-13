@@ -326,7 +326,6 @@ public class Map {
         default:
           break;
       }
-
       // Movimiento si no hay una caja
     } else if (!hayCaja) {
       switch (movement) {

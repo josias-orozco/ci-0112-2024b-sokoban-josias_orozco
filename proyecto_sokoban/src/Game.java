@@ -394,7 +394,7 @@ public class Game {
     cleanConsole();
   }
   /**
-   * Método powerUpCase controla el powerup del juego
+   * Método powerUpCase controla el powerup del juego Sokoban
    * al ingresarse el comando 'P'.
    */
   private void powerUpCase() {

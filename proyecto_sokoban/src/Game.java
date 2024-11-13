@@ -125,15 +125,12 @@ public class Game {
 
       cleanConsole();
       printLevel();
-
-
       this.powerUpState = power.powerOnMap(this.mapMatrix);
 
       System.out.println("\n" + "Movimientos: " + this.movementCounter);
       if (!this.powerUpState) {
         System.out.println("El poder está listo");
       }
-
       if (this.levelId == 1 && this.changeMap) {
         this.map = new Map("data/level01.txt");
         this.changeMap = false;
@@ -145,8 +142,6 @@ public class Game {
         this.mapState.resetCounter();
 
         this.powerUpState = this.power.powerOnMap(this.map.getMatrix());
-
-
         cleanConsole();
         continue;
       }
@@ -162,20 +157,17 @@ public class Game {
         this.mapState.resetCounter();
 
         this.powerUpState = this.power.powerOnMap(this.map.getMatrix());
-
-
         cleanConsole();
         System.out.println(String.format(""
-            +
-        " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⠀⠀⠀⠀⠀⠀⠀⡄⠀⠀\n" +
-        " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⠛⣿⠀⠀⠀⠀⣤⣿⢻⡇⠀\n" +
-        " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⡛⠀⣤⣿⣿⣤⣤⣿⣿⣤⢸⡇⠀\n" +
-        " ⠀⠀⠀⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀   ¡Felicidades! Completaste el primer nivel.\n" +
-        " ⠀⠀⠀⠀⠀⠀⠀⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡗⠀    Te moviste " + moveAux + " veces.\n" +
-        "⢠⣼⣿⣿⣿⣿⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷     Presiona ENTER para continuar.\n" +
-        "⢸⣿⣿⡟⠛⠛⢿⣿⣿⣿⣿⣿⣿⣿⣤⣤⣤⣿⣿⣿⣿⣤⣤⣼⣿⣿ \n" +
-        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠋⠀ \n" +
-            ""));
+        + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⠀⠀⠀⠀⠀⠀⠀⡄⠀⠀\n"
+        + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⠛⣿⠀⠀⠀⠀⣤⣿⢻⡇⠀\n"
+        + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⡛⠀⣤⣿⣿⣤⣤⣿⣿⣤⢸⡇⠀               ¡Felicidades!\n"
+        + " ⠀⠀⠀⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇   ⠀   Completaste el primer nivel.\n"
+        + " ⠀⠀⠀⠀⠀⠀⠀⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡗⠀      Te moviste " + moveAux + " veces.\n"
+        + "⢠⣼⣿⣿⣿⣿⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷      Presiona ENTER para continuar.\n"
+        + "⢸⣿⣿⡟⠛⠛⢿⣿⣿⣿⣿⣿⣿⣿⣤⣤⣤⣿⣿⣿⣿⣤⣤⣼⣿⣿ \n"
+        + "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠋⠀ \n"
+        + ""));
         input.nextLine();
         input.nextLine();
 
@@ -193,26 +185,22 @@ public class Game {
         this.mapState.resetCounter();
 
         this.powerUpState = this.power.powerOnMap(this.map.getMatrix());
-
         cleanConsole();
-        System.out.println(String.format("" +
-        " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⠀⠀⠀⠀⠀⠀⠀⡄⠀⠀\n" +
-        " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⠛⣿⠀⠀⠀⠀⣤⣿⢻⡇⠀\n" +
-        " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⡛⠀⣤⣿⣿⣤⣤⣿⣿⣤⢸⡇⠀\n" +
-        " ⠀⠀⠀⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇   ⠀¡Felicidades! Completaste el segundo nivel.\n" +
-        " ⠀⠀⠀⠀⠀⠀⠀⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡗⠀    Te moviste " + moveAux + " veces.\n" +
-        "⢠⣼⣿⣿⣿⣿⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷     Presiona ENTER para continuar.\n" +
-        "⢸⣿⣿⡟⠛⠛⢿⣿⣿⣿⣿⣿⣿⣿⣤⣤⣤⣿⣿⣿⣿⣤⣤⣼⣿⣿ \n" +
-        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠋⠀ \n" +
-            ""));
-
+        System.out.println(String.format(""
+        + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⠀⠀⠀⠀⠀⠀⠀⡄⠀⠀\n"
+        + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⠛⣿⠀⠀⠀⠀⣤⣿⢻⡇⠀\n"
+        + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⡛⠀⣤⣿⣿⣤⣤⣿⣿⣤⢸⡇⠀               ¡Felicidades!\n"
+        + " ⠀⠀⠀⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇   ⠀   Completaste el segundo nivel.\n"
+        + " ⠀⠀⠀⠀⠀⠀⠀⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡗⠀      Te moviste " + moveAux + " veces.\n"
+        + "⢠⣼⣿⣿⣿⣿⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷      Presiona ENTER para continuar.\n"
+        + "⢸⣿⣿⡟⠛⠛⢿⣿⣿⣿⣿⣿⣿⣿⣤⣤⣤⣿⣿⣿⣿⣤⣤⣼⣿⣿ \n"
+        + "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠋⠀ \n"
+        + ""));
 
         input.nextLine();
         input.nextLine();
-
         continue;
       }
-
       if (checkIfWin() && this.levelId < 4) {
         this.levelId += 1;
         this.changeMap = true;
@@ -222,139 +210,63 @@ public class Game {
         int moveAux = this.movementCounter;
         cleanConsole();
 
-        System.out.println(String.format("" +
-        "    ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⢀⣤⠤⠤⠴⠤⢤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n" +
-        "  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡴⠚⠉⠀⠀⠀⠀⠀⠀⠀⠀⠉⠑⠲⣄⠀⠀⠀⠀⠀⠀ \n" +
-        "  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠞⢀⣄⠀⠀⣠⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣆⠀⠀⠀  \n" +
-        "  ⠀⠀⠀⠀⠀⠀⠀⠀⢠⠏⣾⣠⠎⠀⣸⠁⣸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⡆⠀⠀⠀       ¡Felicidades! \n" +
-        "  ⠀⠀⠀⠀⠀⠀⠀⢰⠃⣾⣿⡏⠀⢰⣿⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⡄⠀⠀ Completaste el tecer nivel en " + moveAux + " movimientos\n" +
-        "  ⠀⠀⠀⠀⠀⠀⠀⣾⠷⠻⠟⠀⠀⠸⣿⠏⠀⠀⢠⣤⣤⣀⣀⠀⠀⠀⠀⠀⠀⠀⢱⠀⠀    y ganaste el juego\n" +
-        "  ⢠⡴⢦⣤⣄⠀⡇⠀⠀⠀⢰⣶⣶⡄⠀⠀⠀⠈⠛⠛⠯⠿⠃⠀⠀⠀⠀⠀⠀⢸⡘⠀⠀ \n" +
-        "  ⢸⣹⢿⣾⣹⢿⣿⠀⠀⠀⠀⠹⠏⠀⠀⠀⠀⠀⠀⠀⣀⣶⣆⣀⠀⠀⠀⠀⠀⠀⣿⡀⠀ \n" +
-        "  ⠘⣭⢷⣫⡽⣯⢿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⢶⣻⠽⣶⣫⣟⣷⡄⠀⠀⠀⠀⠘⢖⡀  \n" +
-        "  ⠀⠘⣯⢷⣻⣽⣻⣿⡄⠀⠀⠀⠀⠀⠀⢀⣼⣳⣻⢞⣟⣳⡽⣞⣳⢿⡀⠀⠀⠀⠀⠘⣡  \n" +
-        "  ⠀⠀⠈⢯⢷⣞⣷⣻⣿⣄⠀⠀⠀⠀⢠⣿⣳⡽⣳⣟⣾⡳⣿⠽⣯⣟⣧⠀⠀⠀⠀⠀⠸  \n" +
-        "  ⠀⠀⠀⠀⠙⢞⣾⣳⢿⣿⣷⢤⠀⠈⢿⣳⣳⢟⣳⡽⣶⣻⣽⡻⣗⣯⠷⡄⠀⠀⠀⠀⡬  \n" +
-        "  ⠀⠀⠀⠀⠀⠀⠱⢏⣿⡿⠁⠀⠉⠶⣸⣷⢏⡿⣷⢿⢷⡿⣶⢿⣹⡎⠁⠈⠳⠶⠶⠊⠀  \n" +
-        "  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠫⣿⣝⡷⣯⠿⣝⣯⡿⠋⠀⠀⠀⠀⠀⠀⠀⠀  \n" +
-        "  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠙⠛⠛⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀   \n" +
-            ""));
+        System.out.println(String.format(""
+        + "  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⢀⣤⠤⠤⠴⠤⢤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n"
+        + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡴⠚⠉⠀⠀⠀⠀⠀⠀⠀⠀⠉⠑⠲⣄⠀⠀⠀⠀⠀⠀ \n"
+        + "⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠞⢀⣄⠀⠀⣠⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣆⠀⠀⠀  \n"
+        + "⠀⠀⠀⠀⠀⠀⠀⠀⢠⠏⣾⣠⠎⠀⣸⠁⣸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⡆⠀⠀⠀         ¡Felicidades! \n"
+        + " ⠀⠀⠀⠀⠀⠀⢰⠃⣾⣿⡏⠀⢰⣿⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⡄⠀⠀   Completaste el tecer nivel.\n"
+        + "  ⠀⠀⠀⠀⠀⣾⠷⠻⠟⠀⠀⠸⣿⠏⠀⠀⢠⣤⣤⣀⣀⠀⠀⠀⠀⠀⠀⠀⢱⠀⠀ Te moviste " + moveAux + "veces.\n"
+        + "⢠⡴⢦⣤⣄⠀⡇⠀⠀⠀⢰⣶⣶⡄⠀⠀⠀⠈⠛⠛⠯⠿⠃⠀⠀⠀⠀⠀⠀⢸⡘⠀⠀      ¡Ganaste el juego!\n"
+        + "⢸⣹⢿⣾⣹⢿⣿⠀⠀⠀⠀⠹⠏⠀⠀⠀⠀⠀⠀⠀⣀⣶⣆⣀⠀⠀⠀⠀⠀⠀⣿⡀⠀ \n"
+        + "⠘⣭⢷⣫⡽⣯⢿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⢶⣻⠽⣶⣫⣟⣷⡄⠀⠀⠀⠀⠘⢖⡀  \n"
+        + "⠀⠘⣯⢷⣻⣽⣻⣿⡄⠀⠀⠀⠀⠀⠀⢀⣼⣳⣻⢞⣟⣳⡽⣞⣳⢿⡀⠀⠀⠀⠀⠘⣡  \n"
+        + " ⠀⠈⢯⢷⣞⣷⣻⣿⣄⠀⠀⠀⠀⢠⣿⣳⡽⣳⣟⣾⡳⣿⠽⣯⣟⣧⠀⠀⠀⠀⠀⠸  \n"
+        + " ⠀⠀⠀⠙⢞⣾⣳⢿⣿⣷⢤⠀⠈⢿⣳⣳⢟⣳⡽⣶⣻⣽⡻⣗⣯⠷⡄⠀⠀⠀⠀⡬  \n"
+        + "  ⠀⠀⠀⠀⠱⢏⣿⡿⠁⠀⠉⠶⣸⣷⢏⡿⣷⢿⢷⡿⣶⢿⣹⡎⠁⠈⠳⠶⠶⠊⠀  \n"
+        + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠫⣿⣝⡷⣯⠿⣝⣯⡿⠋⠀⠀⠀⠀⠀⠀⠀⠀  \n"
+        + "  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠙⠛⠛⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀   \n"
+        +    ""));
         this.input.nextLine();
         this.levelId = 0;
         this.changeMap = true;
         input.nextLine();
         cleanConsole();
         return;
-
       }
-
       char movementKey = Character.toUpperCase(input.next().charAt(0));
-
-      // Switch que crea una nueva posicion para verificar si
-      // es una caja o una pared.
       switch (movementKey) {
-
         case 'W':
           this.nextX = this.playerX;
           this.nextY = this.playerY - 1;
-
           break;
-
         case 'A':
           this.nextX = this.playerX - 1;
           this.nextY = this.playerY;
-
           break;
-
         case 'S':
           this.nextX = this.playerX;
           this.nextY = this.playerY + 1;
-
           break;
-
         case 'D':
           this.nextX = this.playerX + 1;
           this.nextY = this.playerY;
           break;
-
         case 'P':
           if (!this.powerUpState) {
-            boolean validInput = false;
-            input.nextLine();
-            while (!validInput) {
-              cleanConsole();
-              this.power.printPowerUpScreen(this.mapMatrix);
-
-              System.out.println();
-              System.out.println("Utilizaste tu poder, "
-              + "puedes teletransportarte.");
-              System.out.println("Ingresa dos coordenadas del mapa (x y): ");
-              String coordRead = input.nextLine();
-              Scanner coordInput = new Scanner(coordRead);
-
-              // Inicializa las coordenadas
-              int teleportX = 0;
-              int teleportY = 0;
-
-              // Verifica la entrada
-              if (coordInput.hasNextInt()) {
-                teleportX = coordInput.nextInt();
-
-                if (coordInput.hasNextInt()) {
-                  teleportY = coordInput.nextInt();
-
-                  if (teleportX < map.getColumns() && teleportX >= 0
-                  && teleportY < map.getRows() && teleportX >= 0) {
-
-                    if (this.mapMatrix[teleportY][teleportX] != '#'
-                        && this.mapMatrix[teleportY][teleportX] != '▪'
-                        && this.mapMatrix[teleportY][teleportX] != '☻') {
-
-                      map.teleportMove(teleportY, teleportX);
-                      validInput = true; // Ambas coordenadas son válidas.
-                      this.movementCounter += 1;
-
-                    } else {
-                      System.out.println("La posición no es válida.");
-                      input.nextLine();
-                    }
-
-                  } else {
-                    System.out.println("Las coordenadas son inválidas.");
-                    input.nextLine();
-                  }
-
-
-                } else {
-                  System.out.println("Entrada inválida. Debes ingresar"
-                  + "dos números.");
-                  input.nextLine();
-                }
-              } else {
-                System.out.println("Entrada inválida. Debes ingresar"
-                + "dos números.");
-                input.nextLine();
-              }
-
-              coordInput.close(); // Cierra el scanner.
-            }
-
+            powerUpCase();
           } else {
             continue;
           }
           continue;
-
         case 'R':
           if (mapState.getCounter() > 0) {
             this.movementCounter += 1;
           }
           map.replaceMap(mapState.getStates());
           this.powerUpState = power.powerOnMap(this.map.getMatrix());
-
           continue;
-
         case 'X':
-
           if (this.levelId == 1) {
             this.map = new Map("data/level01.txt");
             this.winSpots = map.getButtonPositions();
@@ -362,7 +274,6 @@ public class Game {
             this.powerUpState = power.powerOnMap(this.map.getMatrix());
 
             continue;
-
           } else if (this.levelId == 2) {
             this.map = new Map("data/level02.txt");
             this.winSpots = map.getButtonPositions();
@@ -370,7 +281,6 @@ public class Game {
             this.powerUpState = power.powerOnMap(this.map.getMatrix());
 
             continue;
-
           } else if (this.levelId == 3) {
             this.map = new Map("data/level03.txt");
             this.winSpots = map.getButtonPositions();
@@ -378,26 +288,18 @@ public class Game {
             this.powerUpState = power.powerOnMap(this.map.getMatrix());
 
             continue;
-
           } else {
             continue;
           }
-
         case 'F':
           cleanConsole();
           return;
-
         default:
           continue;
       }
-
-      // Si la siguiente casilla es una pared, evita un movimiento y
-      // pide un nuevo input.
-
       if (this.mapMatrix[this.nextY][this.nextX] == '#') {
         continue;
       }
-
       // Si la siguiente casilla es una caja.
       if (this.mapMatrix[this.nextY][this.nextX] == '▪') {
         int nextCajaX = this.nextX + (this.nextX - this.playerX);
@@ -413,34 +315,24 @@ public class Game {
               guardado[i][j] = this.mapMatrix[i][j];
             }
           }
-
           mapState.setStates(guardado);
           map.playerMovement(movementKey, true);
           this.movementCounter += 1;
-
         } else {
           continue;
-
         }
-
       } else {
-
         char[][] guardado = new char[map.getRows()][map.getColumns()];
-
         for (int i = 0; i < map.getRows(); i++) {
           for (int j = 0; j < map.getColumns(); j++) {
             guardado[i][j] = this.mapMatrix[i][j];
           }
         }
-
         mapState.setStates(guardado);
         map.playerMovement(movementKey, false);
         this.movementCounter += 1;
-
       }
-
     }
-
   }
 
   /**
@@ -478,7 +370,59 @@ public class Game {
     }
     return false;
   }
+  public void powerUpCase () {
+    boolean validInput = false;
+    input.nextLine();
+    while (!validInput) {
+      cleanConsole();
+      this.power.printPowerUpScreen(this.mapMatrix);
 
+      System.out.println();
+      System.out.println("Utilizaste tu poder, "
+      + "puedes teletransportarte.");
+      System.out.println("Ingresa dos coordenadas del mapa (x y): ");
+      String coordRead = input.nextLine();
+      Scanner coordInput = new Scanner(coordRead);
+      // Inicializa las coordenadas
+      int teleportX = 0;
+      int teleportY = 0;
+      // Verifica la entrada
+      if (coordInput.hasNextInt()) {
+        teleportX = coordInput.nextInt();
+
+        if (coordInput.hasNextInt()) {
+          teleportY = coordInput.nextInt();
+          if (teleportX < map.getColumns() && teleportX >= 0
+          && teleportY < map.getRows() && teleportX >= 0) {
+
+            if (this.mapMatrix[teleportY][teleportX] != '#'
+                && this.mapMatrix[teleportY][teleportX] != '▪'
+                && this.mapMatrix[teleportY][teleportX] != '☻') {
+
+              map.teleportMove(teleportY, teleportX);
+              validInput = true; // Ambas coordenadas son válidas.
+              this.movementCounter += 1;
+            } else {
+              System.out.println("La posición no es válida.");
+              input.nextLine();
+            }
+          } else {
+            System.out.println("Las coordenadas son inválidas.");
+            input.nextLine();
+          }
+        } else {
+          System.out.println("Entrada inválida. Debes ingresar"
+          + "dos números.");
+          input.nextLine();
+        }
+      } else {
+        System.out.println("Entrada inválida. Debes ingresar"
+        + "dos números.");
+        input.nextLine();
+      }
+      coordInput.close(); // Cierra el scanner.
+    }
+  }
   /**
    * El método cleanConsole permite limpiar la consola (salida estándar).
    */

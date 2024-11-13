@@ -250,61 +250,46 @@ public class Map {
    * @param hayCaja REcibe true o false para indicar si el movimiento involucra
    empujar una caja o no.
    */
-  public void playerMovement(char movement, boolean hayCaja) {
+  public void playerMovement(final char movement, final boolean hayCaja) {
     char aux;
     char caja;
-
-    // Movimiento si hay una caja adyacente al jugador.
     if (hayCaja) {
       switch (movement) {
         case 'W':
-
           caja = ' ';
           this.board[this.posY - 2][this.posX]
           = this.board[this.posY - 1][this.posX];
-
           this.board[this.posY - 1][this.posX] = caja;
-
           aux = ' ';
+
           this.board[this.posY - 1][this.posX]
           = this.board[this.posY][this.posX];
 
           if (buttons.isButton(this.posY, this.posX)) {
             this.board[this.posY][this.posX] = '•';
-
           } else {
             this.board[this.posY][this.posX] = aux;
-
           }
-
           this.posY -= 1;
           break;
-
         case 'A':
-
           caja = ' ';
           this.board[this.posY][this.posX - 2]
           = this.board[this.posY][this.posX - 1];
 
           this.board[this.posY][this.posX - 1] = caja;
-
           aux = ' ';
           this.board[this.posY][this.posX - 1]
           = this.board[this.posY][this.posX];
 
           if (buttons.isButton(this.posY, this.posX)) {
             this.board[this.posY][this.posX] = '•';
-
           } else {
             this.board[this.posY][this.posX] = aux;
-
           }
-
           this.posX -= 1;
           break;
-
         case 'S':
-
           caja = ' ';
           this.board[this.posY + 2][this.posX]
           = this.board[this.posY + 1][this.posX];
@@ -317,41 +302,29 @@ public class Map {
 
           if (buttons.isButton(this.posY, this.posX)) {
             this.board[this.posY][this.posX] = '•';
-
           } else {
             this.board[this.posY][this.posX] = aux;
-
           }
-
           this.posY += 1;
           break;
-
         case 'D':
-
           caja = ' ';
           this.board[this.posY][this.posX + 2]
           = this.board[this.posY][this.posX + 1];
 
           this.board[this.posY][this.posX + 1] = caja;
-
           aux = ' ';
           this.board[this.posY][this.posX + 1]
           = this.board[this.posY][this.posX];
-
           if (buttons.isButton(this.posY, this.posX)) {
             this.board[this.posY][this.posX] = '•';
-
           } else {
             this.board[this.posY][this.posX] = aux;
-
           }
-
           this.posX += 1;
           break;
-
         default:
           break;
-
       }
 
       // Movimiento si no hay una caja

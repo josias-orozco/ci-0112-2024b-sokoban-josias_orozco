@@ -300,7 +300,7 @@ public class Game {
   }
 
   /**
-   * Método levelOneCompleted maneja la trancisión al
+   * Método levelOneCompleted maneja la transición al
    * siguiente nivel, una vez el primer nivel ha sido completado.
    */
   private void levelOneCompleted() {
@@ -331,7 +331,7 @@ public class Game {
   }
 
   /**
-   * Método levelTwoCompleted maneja la trancisión al
+   * Método levelTwoCompleted maneja la transición al
    * siguiente nivel, una vez el segundo nivel ha sido completado.
    */
   private void levelTwoCompleted() {
@@ -363,7 +363,7 @@ public class Game {
   }
 
   /**
-   * Método levelThreeCompleted maneja la trancisión al
+   * Método levelThreeCompleted maneja la transición al
    * menú principal, una vez el tercer nivel ha sido completado.
    */
   private void levelThreeCompleted() {
@@ -394,7 +394,8 @@ public class Game {
     cleanConsole();
   }
   /**
-   * Método powerUpCase controla el powerup del juego.
+   * Método powerUpCase controla el powerup del juego
+   * al ingresarse el comando 'P'.
    */
   private void powerUpCase() {
     boolean validInput = false;

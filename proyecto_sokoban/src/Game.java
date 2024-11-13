@@ -146,59 +146,10 @@ public class Game {
         continue;
       }
       if (this.levelId == 2 && this.changeMap) {
-        this.map = new Map("data/level02.txt");
-        this.changeMap = false;
-        this.winSpots = map.getButtonPositions();
-        final int moveAux = this.movementCounter;
-        this.movementCounter = 0;
-
-        char[][][] blankState = new char[10][][];
-        this.mapState.resetStates(blankState);
-        this.mapState.resetCounter();
-
-        this.powerUpState = this.power.powerOnMap(this.map.getMatrix());
-        cleanConsole();
-        System.out.println(String.format(""
-        + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⠀⠀⠀⠀⠀⠀⠀⡄⠀⠀\n"
-        + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⠛⣿⠀⠀⠀⠀⣤⣿⢻⡇⠀\n"
-        + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⡛⠀⣤⣿⣿⣤⣤⣿⣿⣤⢸⡇⠀               ¡Felicidades!\n"
-        + " ⠀⠀⠀⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇   ⠀   Completaste el primer nivel.\n"
-        + " ⠀⠀⠀⠀⠀⠀⠀⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡗⠀      Te moviste " + moveAux + " veces.\n"
-        + "⢠⣼⣿⣿⣿⣿⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷      Presiona ENTER para continuar.\n"
-        + "⢸⣿⣿⡟⠛⠛⢿⣿⣿⣿⣿⣿⣿⣿⣤⣤⣤⣿⣿⣿⣿⣤⣤⣼⣿⣿ \n"
-        + "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠋⠀ \n"
-        + ""));
-        input.nextLine();
-        input.nextLine();
-
+        levelOneCompleted();
         continue;
       } else if (this.levelId == 3 && this.changeMap) {
-
-        this.map = new Map("data/level03.txt");
-        this.changeMap = false;
-        this.winSpots = map.getButtonPositions();
-        final int moveAux = this.movementCounter;
-        this.movementCounter = 0;
-
-        char[][][] blankState = new char[10][][];
-        this.mapState.resetStates(blankState);
-        this.mapState.resetCounter();
-
-        this.powerUpState = this.power.powerOnMap(this.map.getMatrix());
-        cleanConsole();
-        System.out.println(String.format(""
-        + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⠀⠀⠀⠀⠀⠀⠀⡄⠀⠀\n"
-        + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⠛⣿⠀⠀⠀⠀⣤⣿⢻⡇⠀\n"
-        + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⡛⠀⣤⣿⣿⣤⣤⣿⣿⣤⢸⡇⠀               ¡Felicidades!\n"
-        + " ⠀⠀⠀⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇   ⠀   Completaste el segundo nivel.\n"
-        + " ⠀⠀⠀⠀⠀⠀⠀⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡗⠀      Te moviste " + moveAux + " veces.\n"
-        + "⢠⣼⣿⣿⣿⣿⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷      Presiona ENTER para continuar.\n"
-        + "⢸⣿⣿⡟⠛⠛⢿⣿⣿⣿⣿⣿⣿⣿⣤⣤⣤⣿⣿⣿⣿⣤⣤⣼⣿⣿ \n"
-        + "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠋⠀ \n"
-        + ""));
-
-        input.nextLine();
-        input.nextLine();
+        levelTwoCompleted();
         continue;
       }
       if (checkIfWin() && this.levelId < 4) {
@@ -207,31 +158,7 @@ public class Game {
 
         continue;
       } else if (this.levelId >= 4) {
-        int moveAux = this.movementCounter;
-        cleanConsole();
-
-        System.out.println(String.format(""
-        + "  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⢀⣤⠤⠤⠴⠤⢤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n"
-        + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡴⠚⠉⠀⠀⠀⠀⠀⠀⠀⠀⠉⠑⠲⣄⠀⠀⠀⠀⠀⠀ \n"
-        + "⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠞⢀⣄⠀⠀⣠⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣆⠀⠀⠀  \n"
-        + "⠀⠀⠀⠀⠀⠀⠀⠀⢠⠏⣾⣠⠎⠀⣸⠁⣸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⡆⠀⠀⠀         ¡Felicidades! \n"
-        + " ⠀⠀⠀⠀⠀⠀⢰⠃⣾⣿⡏⠀⢰⣿⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⡄⠀⠀   Completaste el tecer nivel.\n"
-        + "  ⠀⠀⠀⠀⠀⣾⠷⠻⠟⠀⠀⠸⣿⠏⠀⠀⢠⣤⣤⣀⣀⠀⠀⠀⠀⠀⠀⠀⢱⠀⠀ Te moviste " + moveAux + "veces.\n"
-        + "⢠⡴⢦⣤⣄⠀⡇⠀⠀⠀⢰⣶⣶⡄⠀⠀⠀⠈⠛⠛⠯⠿⠃⠀⠀⠀⠀⠀⠀⢸⡘⠀⠀      ¡Ganaste el juego!\n"
-        + "⢸⣹⢿⣾⣹⢿⣿⠀⠀⠀⠀⠹⠏⠀⠀⠀⠀⠀⠀⠀⣀⣶⣆⣀⠀⠀⠀⠀⠀⠀⣿⡀⠀ \n"
-        + "⠘⣭⢷⣫⡽⣯⢿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⢶⣻⠽⣶⣫⣟⣷⡄⠀⠀⠀⠀⠘⢖⡀  \n"
-        + "⠀⠘⣯⢷⣻⣽⣻⣿⡄⠀⠀⠀⠀⠀⠀⢀⣼⣳⣻⢞⣟⣳⡽⣞⣳⢿⡀⠀⠀⠀⠀⠘⣡  \n"
-        + " ⠀⠈⢯⢷⣞⣷⣻⣿⣄⠀⠀⠀⠀⢠⣿⣳⡽⣳⣟⣾⡳⣿⠽⣯⣟⣧⠀⠀⠀⠀⠀⠸  \n"
-        + " ⠀⠀⠀⠙⢞⣾⣳⢿⣿⣷⢤⠀⠈⢿⣳⣳⢟⣳⡽⣶⣻⣽⡻⣗⣯⠷⡄⠀⠀⠀⠀⡬  \n"
-        + "  ⠀⠀⠀⠀⠱⢏⣿⡿⠁⠀⠉⠶⣸⣷⢏⡿⣷⢿⢷⡿⣶⢿⣹⡎⠁⠈⠳⠶⠶⠊⠀  \n"
-        + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠫⣿⣝⡷⣯⠿⣝⣯⡿⠋⠀⠀⠀⠀⠀⠀⠀⠀  \n"
-        + "  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠙⠛⠛⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀   \n"
-        +    ""));
-        this.input.nextLine();
-        this.levelId = 0;
-        this.changeMap = true;
-        input.nextLine();
-        cleanConsole();
+        levelThreeCompleted();
         return;
       }
       char movementKey = Character.toUpperCase(input.next().charAt(0));
@@ -293,6 +220,7 @@ public class Game {
           }
         case 'F':
           cleanConsole();
+          this.levelId = 0;
           return;
         default:
           continue;
@@ -370,7 +298,105 @@ public class Game {
     }
     return false;
   }
-  public void powerUpCase () {
+
+  /**
+   * Método levelOneCompleted maneja la trancisión al
+   * siguiente nivel, una vez el primer nivel ha sido completado.
+   */
+  private void levelOneCompleted() {
+    this.map = new Map("data/level02.txt");
+    this.changeMap = false;
+    this.winSpots = map.getButtonPositions();
+    final int moveAux = this.movementCounter;
+    this.movementCounter = 0;
+
+    char[][][] blankState = new char[10][][];
+    this.mapState.resetStates(blankState);
+    this.mapState.resetCounter();
+
+    this.powerUpState = this.power.powerOnMap(this.map.getMatrix());
+    cleanConsole();
+    System.out.println(String.format(""
+    + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⠀⠀⠀⠀⠀⠀⠀⣤⠀⠀\n"
+    + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⠛⣿⠀⠀⠀⠀⣤⣿⢻⡇⠀\n"
+    + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⡛⠀⣤⣿⣿⣤⣤⣿⣿⣤⢸⡇⠀              ¡Felicidades!\n"
+    + " ⠀⠀⠀⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇   ⠀   Completaste el primer nivel.\n"
+    + " ⠀⠀⠀⠀⠀⠀⠀⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀      Te moviste " + moveAux + " veces.\n"
+    + "⢠⣼⣿⣿⣿⣿⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷       Presiona ENTER para continuar.\n"
+    + "⢸⣿⣿⡟⠛⠛⢿⣿⣿⣿⣿⣿⣿⣿⣤⣤⣤⣿⣿⣿⣿⣤⣤⣼⣿⣿ \n"
+    + "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠋⠀ \n"
+    + ""));
+    input.nextLine();
+    input.nextLine();
+  }
+
+  /**
+   * Método levelTwoCompleted maneja la trancisión al
+   * siguiente nivel, una vez el segundo nivel ha sido completado.
+   */
+  private void levelTwoCompleted() {
+    this.map = new Map("data/level03.txt");
+    this.changeMap = false;
+    this.winSpots = map.getButtonPositions();
+    final int moveAux = this.movementCounter;
+    this.movementCounter = 0;
+
+    char[][][] blankState = new char[10][][];
+    this.mapState.resetStates(blankState);
+    this.mapState.resetCounter();
+
+    this.powerUpState = this.power.powerOnMap(this.map.getMatrix());
+    cleanConsole();
+    System.out.println(String.format(""
+    + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⠀⠀⠀⠀⠀⠀⠀⣤⠀⠀\n"
+    + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⠛⣿⠀⠀⠀⠀⣤⣿⢻⡇⠀\n"
+    + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⡛⠀⣤⣿⣿⣤⣤⣿⣿⣤⢸⡇⠀              ¡Felicidades!\n"
+    + " ⠀⠀⠀⠀⠀⠀⠀⠀⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇   ⠀   Completaste el segundo nivel.\n"
+    + " ⠀⠀⠀⠀⠀⠀⠀⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀      Te moviste " + moveAux + " veces.\n"
+    + "⢠⣼⣿⣿⣿⣿⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷       Presiona ENTER para continuar.\n"
+    + "⢸⣿⣿⡟⠛⠛⢿⣿⣿⣿⣿⣿⣿⣿⣤⣤⣤⣿⣿⣿⣿⣤⣤⣼⣿⣿ \n"
+    + "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠋⠀ \n"
+    + ""));
+
+    input.nextLine();
+    input.nextLine();
+  }
+
+  /**
+   * Método levelThreeCompleted maneja la trancisión al
+   * menú principal, una vez el tercer nivel ha sido completado.
+   */
+  private void levelThreeCompleted() {
+    int moveAux = this.movementCounter;
+    cleanConsole();
+
+    System.out.println(String.format(""
+    + "  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⢀⣤⠤⠤⠴⠤⢤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n"
+    + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡴⠚⠉⠀⠀⠀⠀⠀⠀⠀⠀⠉⠑⠲⣄⠀⠀⠀⠀⠀⠀ \n"
+    + "⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠞⢀⣄⠀⠀⣠⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣆⠀⠀⠀  \n"
+    + "⠀⠀⠀⠀⠀⠀⠀⠀⢠⠏⣾⣠⠎⠀⣸⠁⣸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⡆⠀⠀⠀ \n"
+    + " ⠀⠀⠀⠀⠀⠀⢰⠃⣾⣿⡏⠀⢰⣿⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⡄⠀    Completaste el tecer nivel.\n"
+    + "  ⠀⠀⠀⠀⠀⣾⠷⠻⠟⠀⠀⠸⣿⠏⠀⠀⢠⣤⣤⣀⣀⠀⠀⠀⠀⠀⠀⠀⢱⠀⠀   Te moviste " + moveAux + " veces.\n"
+    + "⢠⡴⢦⣤⣄⠀⡇⠀⠀⠀⢰⣶⣶⡄⠀⠀⠀⠈⠛⠛⠯⠿⠃⠀⠀⠀⠀⠀⠀⢸⡘⠀⠀  ¡Felicidades! ¡Ganaste el juego!\n"
+    + "⢸⣹⢿⣾⣹⢿⣿⠀⠀⠀⠀⠹⠏⠀⠀⠀⠀⠀⠀⠀⣀⣶⣆⣀⠀⠀⠀⠀⠀⠀⣿⡀⠀ \n"
+    + "⠘⣭⢷⣫⡽⣯⢿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⢶⣻⠽⣶⣫⣟⣷⡄⠀⠀⠀⠀⠘⢖⡀  \n"
+    + "⠀⠘⣯⢷⣻⣽⣻⣿⡄⠀⠀⠀⠀⠀⠀⢀⣼⣳⣻⢞⣟⣳⡽⣞⣳⢿⡀⠀⠀⠀⠀⠘⣡  \n"
+    + " ⠀⠈⢯⢷⣞⣷⣻⣿⣄⠀⠀⠀⠀⢠⣿⣳⡽⣳⣟⣾⡳⣿⠽⣯⣟⣧⠀⠀⠀⠀⠀⠸  \n"
+    + " ⠀⠀⠀⠙⢞⣾⣳⢿⣿⣷⢤⠀⠈⢿⣳⣳⢟⣳⡽⣶⣻⣽⡻⣗⣯⠷⡄⠀⠀⠀⠀⡬  \n"
+    + "  ⠀⠀⠀⠀⠱⢏⣿⡿⠁⠀⠉⠶⣸⣷⢏⡿⣷⢿⢷⡿⣶⢿⣹⡎⠁⠈⠳⠶⠶⠊⠀  \n"
+    + " ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠫⣿⣝⡷⣯⠿⣝⣯⡿⠋⠀⠀⠀⠀⠀⠀⠀⠀  \n"
+    + "  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠙⠛⠛⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀   \n"
+    +    ""));
+    this.input.nextLine();
+    this.levelId = 0;
+    this.changeMap = true;
+    input.nextLine();
+    cleanConsole();
+  }
+  /**
+   * Método powerUpCase controla el powerup del juego.
+   */
+  private void powerUpCase() {
     boolean validInput = false;
     input.nextLine();
     while (!validInput) {
@@ -423,6 +449,7 @@ public class Game {
       coordInput.close(); // Cierra el scanner.
     }
   }
+
   /**
    * El método cleanConsole permite limpiar la consola (salida estándar).
    */
